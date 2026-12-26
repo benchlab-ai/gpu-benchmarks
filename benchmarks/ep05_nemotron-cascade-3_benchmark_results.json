@@ -1,0 +1,156 @@
+{
+  "project_id": "2026-12-27_nemotron-cascade-3-30b-vs-qwen4-35b",
+  "measured_at_utc": "2026-12-26T23:54:38Z",
+  "target_model": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+  "quant_repo": "bartowski/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
+  "license": "OpenMDW-1.1",
+  "hardware": {
+    "gpu_name": "NVIDIA L4",
+    "vram_total_mb": 23034,
+    "vram_total_gb": 22.5,
+    "driver_version": "580.82.07",
+    "cpu_cores": 12,
+    "system_ram_gb": 53.0,
+    "hardware_spec": "NVIDIA L4 (22GB VRAM) · 12 vCPU · 53GB RAM"
+  },
+  "hf_audit": {
+    "hf_base_downloads": 20602,
+    "hf_base_likes": 1145,
+    "hf_gguf_downloads": 100176,
+    "license": "OpenMDW-1.1",
+    "architecture": "NemotronHForCausalLM (23 Mamba + 23 MoE + 6 Attention)",
+    "total_params_b": 31.6,
+    "active_params_b": 3.0,
+    "num_hidden_layers": 52,
+    "n_routed_experts": 128,
+    "num_experts_per_tok": 6,
+    "context_window": 1048576,
+    "quants_gb": {
+      "IQ2_XXS": 16.84,
+      "IQ3_M": 18.16,
+      "IQ3_XS": 17.74,
+      "Q3_K_L": 18.17,
+      "Q3_K_M": 17.76,
+      "Q3_K_S": 16.94,
+      "Q4_0": 17.02,
+      "Q4_1": 18.74,
+      "Q4_K_M": 23.03,
+      "Q4_K_S": 20.91,
+      "Q5_K_M": 24.41,
+      "Q5_K_S": 22.36,
+      "Q6_K": 31.25,
+      "Q8_0": 31.28
+    },
+    "q4_0_gb": 17.02,
+    "q4_k_s_gb": 20.91,
+    "q4_k_m_gb": 23.03,
+    "q8_0_gb": 31.28
+  },
+  "gpu_benchmark": {
+    "quant_file": "Nemotron-Labs-Cascade-3-30B-A3B-Q4_0.gguf",
+    "file_gb": 17.02,
+    "download_sec": 49.89,
+    "bench_mode": "llama-bench",
+    "peak_vram_gb": 17.4,
+    "profiles": [
+      {
+        "label": "L4 Full GPU (-ngl 99, pp512)",
+        "ok": true,
+        "ngl": 99,
+        "prompt_tokens": 512,
+        "gen_tokens": 128,
+        "prompt_tps": 3144.0,
+        "decode_tps": 93.4
+      },
+      {
+        "label": "L4 Long Prompt (-ngl 99, pp2048)",
+        "ok": true,
+        "ngl": 99,
+        "prompt_tokens": 2048,
+        "gen_tokens": 128,
+        "prompt_tps": 3068.65,
+        "decode_tps": 93.28
+      },
+      {
+        "label": "Split GPU/CPU (-ngl 28, pp512)",
+        "ok": true,
+        "ngl": 28,
+        "prompt_tokens": 512,
+        "gen_tokens": 128,
+        "prompt_tps": 268.33,
+        "decode_tps": 23.94
+      }
+    ],
+    "task_runs": [
+      {
+        "task": "fastapi_refactor",
+        "ok": true,
+        "elapsed_sec": 0.97,
+        "completion_tokens": 58,
+        "reasoning_chars": 0,
+        "preview": "```python\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    x: int\n\n@app.post('/item')\ndef item(item: Item):\n    return {'ok': item.x * 2}\n```"
+      },
+      {
+        "task": "bug_fix_async",
+        "ok": true,
+        "elapsed_sec": 0.79,
+        "completion_tokens": 56,
+        "reasoning_chars": 0,
+        "preview": "Calling `requests.get()` blocks the event loop because it is a synchronous function that waits for I/O to complete, preventing the loop from processing other tasks. Use `asyncio.to_thread(requests.get, url)` to run the blocking call in a separate thread."
+      }
+    ],
+    "cuda_devices_seen": "Available devices:\n  CUDA0: NVIDIA L4 (22563 MiB, 22369 MiB free)\n\nggml_cuda_init: found 1 CUDA devices (Total VRAM: 22563 MiB):\nggml_cuda_init: driver 13.0, runtime 12.8\n  Device 0: NVIDIA L4, compute capability 8.9, VMM: yes, VRAM: 22563 MiB\nload_backend: loaded CUDA backend from /content/llama_cp",
+    "llama_err_note": ""
+  },
+  "official_coding_benchmarks_vs_qwen4": {
+    "terminal_bench_2_1": {
+      "nemotron_cascade_3": 85.3,
+      "qwen4_35b_a3b": 85.7
+    },
+    "terminal_bench_4_0": {
+      "nemotron_cascade_3": 19.1,
+      "qwen4_35b_a3b": 19.9
+    },
+    "terminal_bench_4_1": {
+      "nemotron_cascade_3": 18.5,
+      "qwen4_35b_a3b": 21.2
+    },
+    "deepswe_v1_1": {
+      "nemotron_cascade_3": 55.4,
+      "qwen4_35b_a3b": 61.8
+    },
+    "nl2repo": {
+      "nemotron_cascade_3": 55.6,
+      "qwen4_35b_a3b": 51.7
+    },
+    "frontiercode_aa_2_0": {
+      "nemotron_cascade_3": 15.7,
+      "qwen4_35b_a3b": 16.1
+    },
+    "swe_verified": {
+      "nemotron_cascade_3": 75.7,
+      "qwen4_35b_a3b": null
+    },
+    "aime26": {
+      "nemotron_cascade_3": 93.8,
+      "qwen4_35b_a3b": null
+    },
+    "livecodebench_v6": {
+      "nemotron_cascade_3": 84.2,
+      "qwen4_35b_a3b": null
+    },
+    "gpqa_diamond": {
+      "nemotron_cascade_3": 84.8,
+      "qwen4_35b_a3b": null
+    }
+  },
+  "cost_ledger_usd_per_1m_out": {
+    "nemotron_cascade3_l4_hourly_usd": 0.44,
+    "nemotron_cascade3_l4_single_stream": 1.3086,
+    "nemotron_cascade3_l4_8x_batched": 0.2908,
+    "qwen4_35b_a100_8x_batched": 1.05,
+    "qwen4_35b_a100_single_stream": 4.72,
+    "gpt_4o_mini_api": 0.6,
+    "claude_3_5_haiku_api": 4.0
+  }
+}
