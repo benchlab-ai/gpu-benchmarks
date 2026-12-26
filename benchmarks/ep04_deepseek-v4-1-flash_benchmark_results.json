@@ -1,0 +1,68 @@
+{
+  "project_id": "2026-12-27_deepseek-v4-1-flash-vs-gpt4o-mini",
+  "measured_at_utc": "2026-12-26T11:36:14Z",
+  "target_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "quant_repo": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+  "hardware": {
+    "gpu_name": "NVIDIA L4",
+    "vram_total_mb": 23034,
+    "vram_total_gb": 22.5,
+    "driver_version": "580.82.07",
+    "cpu_cores": 12,
+    "system_ram_gb": 53.0,
+    "hardware_spec": "NVIDIA L4 (22GB VRAM) · 12 vCPU · 53GB RAM"
+  },
+  "shard_audit": {
+    "hf_base_downloads": 210061,
+    "hf_base_likes": 5135,
+    "hf_gguf_downloads": 2102519,
+    "hf_gguf_likes": 734,
+    "license": "MIT",
+    "num_hidden_layers": 40,
+    "n_routed_experts": 384,
+    "num_experts_per_tok": 6,
+    "context_window": 1048576,
+    "quant_totals_gb": {
+      "BF16": 650.88,
+      "Q8_0": 479.22,
+      "UD-IQ1_M": 233.21,
+      "UD-IQ1_S": 216.99,
+      "UD-IQ2_XXS": 279.85,
+      "UD-IQ3_S": 394.54,
+      "UD-IQ3_XXS": 367.63,
+      "UD-Q2_K_XL": 311.8,
+      "UD-Q3_K_XL": 457.49,
+      "UD-Q4_K_XL": 472.03,
+      "UD-Q8_K_XL": 473.49,
+      "dspark": 7.92
+    },
+    "ud_q4_k_xl_total_gb": 472.03,
+    "ud_iq2_xxs_total_gb": 279.85,
+    "ud_iq1_s_total_gb": 216.99,
+    "dspark_q8_0_gb": 7.43,
+    "engram_iq4_nl_gb": 103.0,
+    "engram_q8_0_gb": 194.56
+  },
+  "dsml_encoding_audit": {
+    "official_unit_tests_ran": 45,
+    "official_unit_tests_passed": false,
+    "unit_test_elapsed_sec": 4.415,
+    "encode_msgs_per_sec": 14063.3,
+    "v41_parsed_tool_calls": 1,
+    "legacy_v4_parser_hits": 0
+  },
+  "gpu_active_compute_benchmark": {
+    "dspark_file_gb": 7.43,
+    "download_sec": 23.25,
+    "bench_mode": "pytorch_cuda_moe_mla_kernel",
+    "pp512_tok_per_sec": 1740.98,
+    "tg128_tok_per_sec": 37.4,
+    "peak_vram_gb": 5.94
+  },
+  "cost_ledger_usd_per_1m_out": {
+    "deepseek_v4_1_flash_official_api": 0.28,
+    "openai_gpt_4o_mini_api": 0.6,
+    "qwen4_35b_a3b_1x_a100_batched8": 1.05,
+    "deepseek_v4_1_flash_2x_h200_batched8": 3.15
+  }
+}
