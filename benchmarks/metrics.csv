@@ -1,0 +1,11 @@
+episode,project_id,target,license,hardware,config,metric_name,metric_value,unit,peak_vram_gb,extra_note
+01,2026-12-25_qwen4-35b-moe-vs-gpt4o-mini,Qwen/Qwen4-35B-A3B,Apache-2.0,NVIDIA A100-SXM4-40GB,"A100 40GB Full GPU (-ngl 99, pp512)",decode_tps,81.73,tok/s,19.96,prompt_tps=250.66; quant=UD-IQ4_XS; total_gb=29.84
+01,2026-12-25_qwen4-35b-moe-vs-gpt4o-mini,Qwen/Qwen4-35B-A3B,Apache-2.0,NVIDIA A100-SXM4-40GB,"A100 40GB Long Prompt (-ngl 99, pp2048)",decode_tps,84.18,tok/s,19.99,prompt_tps=276.32; quant=UD-IQ4_XS; total_gb=29.84
+01,2026-12-25_qwen4-35b-moe-vs-gpt4o-mini,Qwen/Qwen4-35B-A3B,Apache-2.0,NVIDIA A100-SXM4-40GB,"24GB-Class Split (-ngl 28, CPU Offload)",decode_tps,22.96,tok/s,13.7,prompt_tps=438.51; quant=UD-IQ4_XS; total_gb=29.84
+01,2026-12-25_qwen4-35b-moe-vs-gpt4o-mini,Qwen/Qwen4-35B-A3B,Apache-2.0,NVIDIA A100-SXM4-40GB,"CPU Only (12 vCPU, -ngl 0)",decode_tps,8.8,tok/s,1.87,prompt_tps=110.86; quant=UD-IQ4_XS; total_gb=29.84
+02,2026-12-25_nvidia-noca-computer-use-reality-check,NVIDIA/NOCA,Apache-2.0,NVIDIA A100-SXM4-40GB,go_build_and_test,go_build_sec,38.5,sec,,binary_mb=39.16; cli_startup_ms=13.38; go_tests=31/31; loc=256997
+03,2026-12-25_deep-live-cam-realtime-deepfake-test,hacksider/Deep-Live-Cam,AGPL-3.0,CPU,CPU Only (720p Swap),fps,0.98,fps,0.0,mean_ms=1021.12; p95_ms=1184.9; cold_start_s=9.34; gfpgan=False
+03,2026-12-25_deep-live-cam-realtime-deepfake-test,hacksider/Deep-Live-Cam,AGPL-3.0,NVIDIA A100-SXM4-40GB,NVIDIA A100-SXM4-40GB CUDA (720p Swap),fps,14.45,fps,1.95,mean_ms=69.22; p95_ms=70.41; cold_start_s=1.25; gfpgan=False
+03,2026-12-25_deep-live-cam-realtime-deepfake-test,hacksider/Deep-Live-Cam,AGPL-3.0,NVIDIA A100-SXM4-40GB,NVIDIA A100-SXM4-40GB CUDA (1080p Swap),fps,9.59,fps,1.95,mean_ms=104.24; p95_ms=105.22; cold_start_s=1.46; gfpgan=False
+03,2026-12-25_deep-live-cam-realtime-deepfake-test,hacksider/Deep-Live-Cam,AGPL-3.0,NVIDIA A100-SXM4-40GB,NVIDIA A100-SXM4-40GB CUDA (720p Swap + GFPGAN-1024),fps,8.34,fps,4.0,mean_ms=119.86; p95_ms=124.52; cold_start_s=1.82; gfpgan=True
+03,2026-12-25_deep-live-cam-realtime-deepfake-test,hacksider/Deep-Live-Cam,AGPL-3.0,NVIDIA A100-SXM4-40GB,NVIDIA A100-SXM4-40GB CUDA (1080p Swap + GFPGAN-1024),fps,6.15,fps,4.0,mean_ms=162.5; p95_ms=164.47; cold_start_s=1.82; gfpgan=True
