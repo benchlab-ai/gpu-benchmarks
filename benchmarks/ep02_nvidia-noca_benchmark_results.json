@@ -1,0 +1,94 @@
+{
+  "project_id": "2026-12-25_nvidia-noca-computer-use-reality-check",
+  "repo": "https://github.com/NVIDIA/NOCA",
+  "paper": "https://arxiv.org/abs/2612.29645",
+  "license": "Apache-2.0",
+  "github_stars_snapshot": 11950,
+  "stars_today_snapshot": 1654,
+  "hardware": {
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "vram_gb": 40.0,
+    "driver_version": "580.82.07",
+    "cuda_version": "13.0",
+    "cpu_cores": 12,
+    "ram_gb": 83.5,
+    "disk_free_gb": 235.6,
+    "hardware_spec": "NVIDIA A100-SXM4-40GB (40GB VRAM) · 12 vCPU · 84GB RAM"
+  },
+  "codebase_audit": {
+    "clone_sec": 4.49,
+    "go_files": 453,
+    "go_loc": 124167,
+    "python_files": 405,
+    "python_loc": 132830,
+    "shell_scripts": 50,
+    "go_required_version": "1.26.12",
+    "go_direct_deps": 71,
+    "controller_pip_deps": 18,
+    "security_files_sample": [
+      "security/cosign.pub",
+      "security/key.go",
+      "security/service-package-signing-public.pub",
+      "security/service_key.go"
+    ],
+    "example_dirs_sample": [
+      "common",
+      "dashboard-gif",
+      "demos",
+      "gimp-color-grade",
+      "guardrails",
+      "inputs",
+      "kicad-heart-rate",
+      "noca-input",
+      "photo-geolocation",
+      "train-booking"
+    ]
+  },
+  "real_build_and_test_results": {
+    "go_version_used": "go version go1.27.5 linux/amd64",
+    "go_build_ok": true,
+    "go_build_sec": 38.5,
+    "binary_size_mb": 39.16,
+    "cli_startup_avg_ms": 13.38,
+    "cli_help_preview": "NVIDIA-Labs Open Computer Agent (NOCA) manages agent sandboxes, inference routing, and task execution.\n\nUsage:\n  noca [command]\n\nAvailable Commands:\n  actions       Show Lite service routes and request examples\n  agent-skill   Install NOCA Agent Skills\n  credentials   Manage Linux saved credentials and explicit migration\n  gateway       Manage the OpenShell gateway used by NOCA\n  guardrail     Manage the local NeMo Guardrails input-check service\n  help          Help about any command\n  mcp           Register and inspect MCP servers\n  router        Manage the NOCA Model Router\n  sandbox       Manage sandboxes (provisioning, lifecycle, task execution)\n  status        System health check\n  task          Manage persisted harness tasks and Lite service requests\n  transfer      Inspect host-managed file and folder transfers\n  tui           Launch the NOCA operator TUI\n  upgrade       Self-update to latest version\n  version       Print CLI version\n  vm            Manage local and BYOVM machines\n\nFlags:\n      --config string   config file (default ~/.noca/config.yaml)\n  -h, --help            help for noca\n  -o, --output string   output format (text|json) (default \"text\")\n  -v, --verbose   ",
+    "go_test_packages_passed": 31,
+    "go_test_packages_failed": 0,
+    "go_test_sec": 52.89,
+    "agent_pytest": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_sec": 8.93,
+      "rc": 2
+    },
+    "controllers_pytest": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_sec": 5.95,
+      "rc": 2
+    }
+  },
+  "setup_reality_check": {
+    "requires_separate_target_vm": true,
+    "requires_nvidia_openshell_sandbox": true,
+    "requires_external_vlm_endpoint": true,
+    "three_plane_architecture": [
+      "Plane 1: Go 1.26 TUI & MCP Orchestrator (local host)",
+      "Plane 2: Python Agent inside NVIDIA OpenShell sandbox (filesystem + network policy gates)",
+      "Plane 3: Isolated Target VM running browser/computer/terminal controllers over authenticated HTTP/SSH"
+    ],
+    "five_security_controls": [
+      "OpenShell sandbox filesystem & egress isolation",
+      "Credential separation (credential-contract.json)",
+      "Explicit tool-approval gates before risky actions",
+      "Target session isolation from agent runtime",
+      "Full action & intermediate state audit recording"
+    ]
+  },
+  "cost_per_100_desktop_tasks_usd": {
+    "claude_computer_use_api": 18.0,
+    "noca_plus_gemini3_flash_and_vm": 3.27,
+    "noca_plus_self_hosted_open_vlm": 1.4
+  }
+}

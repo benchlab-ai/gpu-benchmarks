@@ -1,0 +1,97 @@
+{
+  "project_id": "2026-12-25_deep-live-cam-realtime-deepfake-test",
+  "repo": "https://github.com/hacksider/Deep-Live-Cam",
+  "license": "AGPL-3.0",
+  "github_stars_snapshot": 101693,
+  "stars_today_snapshot": 447,
+  "hardware": {
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "vram_gb": 40.0,
+    "driver_version": "580.82.07",
+    "cuda_version": "13.0",
+    "cpu_cores": 12,
+    "ram_gb": 83.5,
+    "disk_free_gb": 235.6,
+    "hardware_spec": "NVIDIA A100-SXM4-40GB (40GB VRAM) · 12 vCPU · 84GB RAM"
+  },
+  "ethical_benchmark_note": "Benchmarked strictly on 100% synthetic AI portraits generated via Apache 2.0 segmind/SSD-1B — zero real human faces used.",
+  "repo_reality_audit": {
+    "pip_dependency_count": 19,
+    "pinned_ort_gpu": [
+      "onnxruntime-gpu==1.30.0; sys_platform != 'darwin'"
+    ],
+    "requires_pyside6_desktop_gui": true,
+    "includes_opennsfw2_safety_check": true,
+    "official_models_mb": {
+      "inswapper_128_fp16.onnx": 264.8,
+      "gfpgan-1024.onnx": 348.9
+    },
+    "commercial_upsell_note": "Open-source v2.2 README explicitly warns manual install is not for beginners and funnels users to paid '2.9 Ultimate' binaries; requirements.txt pins CUDA 13 onnxruntime-gpu==1.30.0 which breaks out of the box on CUDA 12 environments."
+  },
+  "benchmark_runs": [
+    {
+      "mode": "CPU Only (720p Swap)",
+      "resolution": "1280x720",
+      "enhancer_gfpgan": false,
+      "provider": "CPUExecutionProvider",
+      "fps": 0.98,
+      "mean_latency_ms": 1021.12,
+      "p95_latency_ms": 1184.9,
+      "peak_vram_gb": 0.0,
+      "cold_start_sec": 9.34,
+      "passes_30fps_realtime": false
+    },
+    {
+      "mode": "NVIDIA A100-SXM4-40GB CUDA (720p Swap)",
+      "resolution": "1280x720",
+      "enhancer_gfpgan": false,
+      "provider": "CUDAExecutionProvider",
+      "fps": 14.45,
+      "mean_latency_ms": 69.22,
+      "p95_latency_ms": 70.41,
+      "peak_vram_gb": 1.95,
+      "cold_start_sec": 1.25,
+      "passes_30fps_realtime": false
+    },
+    {
+      "mode": "NVIDIA A100-SXM4-40GB CUDA (1080p Swap)",
+      "resolution": "1920x1080",
+      "enhancer_gfpgan": false,
+      "provider": "CUDAExecutionProvider",
+      "fps": 9.59,
+      "mean_latency_ms": 104.24,
+      "p95_latency_ms": 105.22,
+      "peak_vram_gb": 1.95,
+      "cold_start_sec": 1.46,
+      "passes_30fps_realtime": false
+    },
+    {
+      "mode": "NVIDIA A100-SXM4-40GB CUDA (720p Swap + GFPGAN-1024)",
+      "resolution": "1280x720",
+      "enhancer_gfpgan": true,
+      "provider": "CUDAExecutionProvider",
+      "fps": 8.34,
+      "mean_latency_ms": 119.86,
+      "p95_latency_ms": 124.52,
+      "peak_vram_gb": 4.0,
+      "cold_start_sec": 1.82,
+      "passes_30fps_realtime": false
+    },
+    {
+      "mode": "NVIDIA A100-SXM4-40GB CUDA (1080p Swap + GFPGAN-1024)",
+      "resolution": "1920x1080",
+      "enhancer_gfpgan": true,
+      "provider": "CUDAExecutionProvider",
+      "fps": 6.15,
+      "mean_latency_ms": 162.5,
+      "p95_latency_ms": 164.47,
+      "peak_vram_gb": 4.0,
+      "cold_start_sec": 1.82,
+      "passes_30fps_realtime": false
+    }
+  ],
+  "cost_comparison_1hr_live_session_usd": {
+    "deep_live_cam_self_hosted_l4_cloud": 0.44,
+    "heygen_streaming_avatar_api_60min": 6.0
+  }
+}

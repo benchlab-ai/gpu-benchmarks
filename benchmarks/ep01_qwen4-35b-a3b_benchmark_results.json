@@ -1,0 +1,114 @@
+{
+  "project_id": "2026-12-25_qwen4-35b-moe-vs-gpt4o-mini",
+  "model_id": "Qwen/Qwen4-35B-A3B",
+  "gguf_repo": "unsloth/Qwen4-35B-A3B-GGUF",
+  "quant_tested": "UD-IQ4_XS",
+  "gguf_total_gb": 29.84,
+  "shard_sizes_gb": {
+    "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf": 19.11,
+    "Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf": 10.73
+  },
+  "download_sec": 88.8,
+  "llama_cpp_release": "b13691",
+  "key_architecture_facts": {
+    "total_params_b": 35,
+    "active_params_b": 3,
+    "native_context_tokens": 1000000,
+    "license": "Apache-2.0",
+    "engram_reality_note": "UD-IQ4_XS totals 29.84 GB (19.11 GB MoE + 10.73 GB Engram shard) and UD-Q4_K_M totals 32.77 GB — exceeding 24GB consumer GPUs unless Engram/layers are offloaded to CPU RAM/SSD or run on A100 40GB/80GB."
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "vram_gb": 40.0,
+    "driver_version": "580.82.07",
+    "cuda_version": "13.0",
+    "cpu_cores": 12,
+    "ram_gb": 83.5,
+    "hardware_spec": "NVIDIA A100-SXM4-40GB (40GB VRAM) · 12 vCPU · 84GB RAM"
+  },
+  "benchmark_profiles": [
+    {
+      "label": "A100 40GB Full GPU (-ngl 99, pp512)",
+      "ok": true,
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "prompt_tps": 250.66,
+      "decode_tps": 81.73,
+      "peak_vram_gb": 19.96,
+      "elapsed_sec": 229.25,
+      "extra_args": [
+        "-ngl",
+        "99"
+      ]
+    },
+    {
+      "label": "A100 40GB Long Prompt (-ngl 99, pp2048)",
+      "ok": true,
+      "prompt_tokens": 2048,
+      "gen_tokens": 128,
+      "prompt_tps": 276.32,
+      "decode_tps": 84.18,
+      "peak_vram_gb": 19.99,
+      "elapsed_sec": 26.96,
+      "extra_args": [
+        "-ngl",
+        "99"
+      ]
+    },
+    {
+      "label": "24GB-Class Split (-ngl 28, CPU Offload)",
+      "ok": true,
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "prompt_tps": 438.51,
+      "decode_tps": 22.96,
+      "peak_vram_gb": 13.7,
+      "elapsed_sec": 20.88,
+      "extra_args": [
+        "-ngl",
+        "28"
+      ]
+    },
+    {
+      "label": "CPU Only (12 vCPU, -ngl 0)",
+      "ok": true,
+      "prompt_tokens": 256,
+      "gen_tokens": 64,
+      "prompt_tps": 110.86,
+      "decode_tps": 8.8,
+      "peak_vram_gb": 1.87,
+      "elapsed_sec": 24.91,
+      "extra_args": [
+        "-ngl",
+        "0"
+      ]
+    }
+  ],
+  "sample_task_runs": [
+    {
+      "task": "flask_to_fastapi",
+      "elapsed_sec": 55.02,
+      "ok": true,
+      "output_preview": "Refactor this Flask route to FastAPI with Pydantic v2 type hints in <=20 lines:\n@app.route('/score', methods=['POST'])\ndef score():\n    d = request.json\n    return jsonify({'total': d['a'] + d['b']})\n\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass ScoreRequest(BaseModel):\n    a: int\n    b: int\n\n@app.post('/score')\ndef score(d: ScoreRequest):\n    return {'total': d.a + d.b}\n [end of text]"
+    },
+    {
+      "task": "logic_5_constraints",
+      "elapsed_sec": 10.21,
+      "ok": true,
+      "output_preview": "se C++ or Rust; since A uses Rust, B uses C++.\nThe remaining engineer E must use the last language, which is JS.\n\nE uses JS and B uses C++.\nA uses Rust, C uses Go, and D uses Python.\nTherefore, B is the one using C++ and E is using JS.\n\nB uses C++ and E uses JS.\nSince A uses Rust, C uses Go, and D uses Python, B cannot use Python or JS, leaving C++ for B.\nThis leaves JS for the only remaining engineer, E.\n\nB uses C++ and E uses JS.\nA uses Rust, C"
+    },
+    {
+      "task": "tech_translation_en_zh",
+      "elapsed_sec": 10.31,
+      "ok": true,
+      "output_preview": "\"混合线性稀疏注意力\". \"SSD-backed Engram tables\" becomes \"SSD 支撑的 Engram 表\". \"Cut KV cache footprint\" is rendered as \"缩减 KV 缓存占用\". \"Sustaining high decode TPS\" translates to \"同时维持高解码 TPS\". To achieve a crisp, professional tone, the sentence is structured using precise verbs like \"采用\" (adopts/uses) and \"在...的同时\" (while doing). The English terms MoE, KV cache, Engram, and TPS are preserved as requested, while \"Qwen4-35B-A3B\" is kept intact. The final output"
+    }
+  ],
+  "cost_ledger_usd_per_1m_output_tokens": {
+    "qwen4_35b_self_hosted_single_stream": 4.7242,
+    "qwen4_35b_self_hosted_8x_batched": 1.0498,
+    "gpt_4o_mini_api": 0.6,
+    "claude_3_5_haiku_api": 4.0,
+    "assumed_gpu_hourly_usd": 1.39
+  }
+}
