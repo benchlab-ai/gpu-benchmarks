@@ -1,0 +1,139 @@
+{
+  "project_id": "2026-12-28_glm-5-4-coding-agent-cost-ledger",
+  "measured_at_utc": "2026-12-27T23:45:30Z",
+  "target_model": "zai-org/GLM-5.4",
+  "license": "GLM-5.4 Custom License (MaaS > $1B rev requires Z.AI security review)",
+  "hardware": {
+    "gpu_name": "NVIDIA L4",
+    "gpu_short": "L4 24GB",
+    "gpu_short_zh": "L4 24G",
+    "vram_total_mb": 23034,
+    "vram_total_gb": 22.5,
+    "driver_version": "580.82.07",
+    "cpu_cores": 12,
+    "system_ram_gb": 53.0,
+    "hardware_spec": "NVIDIA L4 (22GB VRAM) · 12 vCPU · 53GB RAM"
+  },
+  "hf_audit": {
+    "hf_likes": 1059,
+    "hf_downloads": 14124,
+    "architecture": "GlmLoopForConditionalGeneration",
+    "license_summary": "GLM-5.4 Custom License (MaaS > $1B rev requires Z.AI security review)",
+    "hidden_size": 6144,
+    "intermediate_size": 12288,
+    "moe_intermediate_size": 2048,
+    "n_routed_experts": 256,
+    "num_experts_per_tok": 8,
+    "num_hidden_layers": 78,
+    "loop_prelude_layers": 26,
+    "loop_layers": 28,
+    "loop_cycles": 2,
+    "loop_coda_layers": 24,
+    "effective_layer_passes": 106,
+    "kv_lora_rank": 512,
+    "q_lora_rank": 2048,
+    "num_attention_heads": 64,
+    "num_key_value_heads": 64,
+    "qk_rope_head_dim": 64,
+    "qk_nope_head_dim": 192,
+    "v_head_dim": 256,
+    "max_position_embeddings": 1048576,
+    "main_repo_shards": 282,
+    "main_repo_gb": 780.24,
+    "bf16_shards": 282,
+    "bf16_gb": 1507.98,
+    "fp8_shards": 142,
+    "fp8_gb": 756.95,
+    "gsq_iq1_m_gb": 185.0,
+    "gsq_iq2_xxs_gb": 211.43,
+    "hvq_total_gb": 156.95,
+    "cards_needed_80gb_bf16": 19,
+    "cards_needed_80gb_fp8": 10,
+    "official_cached_input_usd_per_1m": 0.26,
+    "openrouter_pricing_usd_per_1m": {
+      "z-ai/glm-5.4": {
+        "input": 1.4,
+        "output": 4.4,
+        "context": 1048576
+      },
+      "z-ai/glm-5.3": {
+        "input": 0.45,
+        "output": 2.0,
+        "context": 1048576
+      },
+      "z-ai/glm-5.3-flash": {
+        "input": 0.075,
+        "output": 0.25,
+        "context": 1048576
+      },
+      "deepseek/deepseek-v4.1-flash-1214": {
+        "input": 0.02,
+        "output": 0.1,
+        "context": 1048576
+      },
+      "deepseek/deepseek-v4-pro-0813": {
+        "input": 1.32,
+        "output": 3.96,
+        "context": 1048576
+      }
+    }
+  },
+  "chat_template_audit": {
+    "silent_default_is_max": true,
+    "explicit_low_verified": true,
+    "clear_thinking_default_false": true,
+    "turns_tested": 8,
+    "last_turn_tokens_default": 5372,
+    "last_turn_tokens_clear_thinking": 1298,
+    "cumulative_input_tokens_default": 22172,
+    "cumulative_input_tokens_clear_thinking": 7913,
+    "history_bloat_multiplier": 2.8,
+    "extra_input_tokens_pct": 180.2,
+    "cost_1k_sessions_default_usd_uncached": 31.04,
+    "cost_1k_sessions_cleared_usd_uncached": 11.08,
+    "tokenizer_encode_sec": 0.079,
+    "default_prompt_preview": "[gMASK]<sop><|system|>Reasoning Effort: Max<|user|>Fix this race condition in Go."
+  },
+  "gpu_microbench": {
+    "bench_mode": "cuda_single_block_and_kv_microbench",
+    "full_model_fits_single_colab_gpu": false,
+    "dtype": "bfloat16",
+    "loop_block_ms": {
+      "cycles_1": 2.348,
+      "cycles_2": 4.694,
+      "cycles_3": 7.086
+    },
+    "loop_cycles_2_vs_1_ratio": 2.0,
+    "mla_1layer_128k_real_mb": 144.0,
+    "mha_1layer_32k_real_mb": 2048.0,
+    "kv_compression_ratio_mla_vs_mha": 56.9,
+    "mla_78layers_128k_gb": 11.78,
+    "mha_78layers_128k_gb": 670.01,
+    "mla_78layers_1m_gb": 94.22,
+    "mha_78layers_1m_gb": 5360.12,
+    "expert_shard_1_82gb_hbm_copy_ms": 17.17,
+    "measured_hbm_bw_gbs": 212.0,
+    "peak_vram_gb": 3.4,
+    "dgx_spark_hvq_reported_avg_tok_s": 7.1,
+    "dgx_spark_hvq_reported_512k_tok_s": 3.3,
+    "dgx_spark_hvq_reported_kl_docs": 0.6984
+  },
+  "cost_ledger": {
+    "glm_5_4_input_usd_1m": 1.4,
+    "glm_5_4_cached_input_usd_1m": 0.26,
+    "glm_5_4_output_usd_1m": 4.4,
+    "glm_5_3_output_usd_1m": 2.0,
+    "glm_5_3_flash_output_usd_1m": 0.25,
+    "deepseek_v4_1_flash_output_usd_1m": 0.1,
+    "ratio_glm54_vs_glm53_flash_out": 17.6,
+    "ratio_glm54_vs_dsv41_flash_out": 44.0,
+    "selfhost_8xh100_monthly_usd": 14400.0,
+    "breakeven_million_output_tokens_per_month": 3273.0,
+    "dgx_spark_capex_usd": 3999
+  },
+  "external_citations": {
+    "official_pricing": "https://z.ai / OpenRouter live /api/v1/models",
+    "dgx_spark_hvq_bench": "https://huggingface.co/Baekpica/GLM-5.4-VQ-GGUF",
+    "gsq_rco_gguf": "https://huggingface.co/AtomicChat/GLM-5.4-GSQ-RCO-GGUF"
+  }
+}
