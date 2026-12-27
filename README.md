@@ -3,8 +3,18 @@
 Real cloud GPUs (NVIDIA L4 & A100). Honest monthly bills. Zero cherry-picked marketing slides.
 
 - **YouTube (EN)**: [@BenchLabAI](https://www.youtube.com/@BenchLabAI)
+- **Deploy Kits (Global / EN)**: [BenchLab AI Store on Gumroad](https://hunqiyang.gumroad.com/) (`$9–$29` reproducible notebooks, CUDA fixes & cost calculators)
 - **Bilibili (ZH)**: [算力实测局](https://space.bilibili.com/609015424)
+- **Xiaohongshu / WeChat Channels (ZH)**: 小红书搜 `算力实测局AI`（号 `8698940693`） · 微信视频号搜 `算力实测局`
 - **Raw Telemetry CSV**: [`benchmarks/metrics.csv`](./benchmarks/metrics.csv)
+
+## 中文读者 / 算力实测局（国内全期部署脚本 & 实测总账本）
+
+欢迎从 **B站 / 微信视频号 / 小红书** 过来的开发者！本仓库免费开源每期实测的原始 JSON/CSV 跑分数据；如果你需要**一键复现脚本、CUDA 12 依赖补丁、24G/40G 显存参数对照表与全期持续更新合集**，可通过以下官方渠道直接获取：
+
+- **小红书主页「服务」栏（推荐 · 拍下自动发货）**：打开小红书搜 **`算力实测局AI`**（小红书号：`8698940693`），进入主页点击「服务」即可获取《开源 AI 真机部署避坑脚本合集（¥19.9 · 全期百度网盘永久自动更新）》，同时可查看置顶《全期 GPU 真机实测总账本》。
+- **爱发电赞助入口**：[afdian.com/a/benchlabai](https://afdian.com/a/benchlabai)（支持频道继续租用云端 A100/L4 真机硬核排雷）。
+- **视频合集同步更新**：[B站 · 算力实测局](https://space.bilibili.com/609015424) ｜ 微信视频号搜 **`算力实测局`**（合集「开源AI真机排雷」）。
 
 ## Verified Benchmark Ledger (NVIDIA A100-SXM4-40GB & L4-24GB · CUDA 12.8/13.0)
 
