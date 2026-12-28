@@ -1,0 +1,123 @@
+{
+  "project_id": "2026-12-28_alibaba-open-code-review-reality-check",
+  "measured_at_utc": "2026-12-28T11:23:12Z",
+  "target_repo": "alibaba/open-code-review",
+  "license": "Apache-2.0",
+  "hardware": {
+    "gpu_name": "NVIDIA L4",
+    "gpu_short": "L4 24GB",
+    "gpu_short_zh": "L4 24G",
+    "vram_total_mb": 23034,
+    "vram_total_gb": 22.5,
+    "driver_version": "580.82.07",
+    "cpu_cores": 12,
+    "system_ram_gb": 53.0,
+    "hardware_spec": "NVIDIA L4 (22GB VRAM) · 12 vCPU · 53GB RAM",
+    "git_version": "git version 2.43.0"
+  },
+  "github_audit": {
+    "stars": 62198,
+    "forks": 4825,
+    "language": "Go",
+    "license": "Apache-2.0",
+    "latest_tag": "v1.15.4",
+    "latest_published_at": "2026-12-28T05:59:07Z",
+    "binary_url": "https://github.com/alibaba/open-code-review/releases/download/v1.15.4/opencodereview-linux-amd64",
+    "binary_size_mb": 62.8
+  },
+  "ocr_binary": {
+    "binary_path": "/content/ep06_bin/ocr",
+    "size_mb": 62.8,
+    "download_sec": 0.0,
+    "version_stdout": "open-code-review v1.15.4 (9339d320) linux/amd64\nbuilt at: 2026-12-28T05:43:54Z\nhttps://github.com/alibaba/open-code-review",
+    "cold_start_ms": 27.9,
+    "review_help_ok": true
+  },
+  "gpu_benchmark": {
+    "model_repo": "bartowski/Qwen2.5-Coder-14B-Instruct-GGUF",
+    "model_file": "Qwen2.5-Coder-14B-Instruct-Q4_K_M.gguf",
+    "model_gb": 8.99,
+    "model_download_sec": 1.0,
+    "peak_vram_gb": 11.29,
+    "llama_server_decode_tps_eff": 26.4,
+    "delegate_preview_ms": 52.4,
+    "delegate_preview_rc": 0,
+    "delegate_preview_files_selected": 5,
+    "delegate_preview_tail": "# Files (5 reviewable / 5 total)\n\n- mode: range\n- from: HEAD~1\n- to: HEAD\n- merge_base: 83877d64737a5d33889909e2dfe53a47995693f9\n- total_insertions: 46\n- total_deletions: 0\n\n  - `api.py` [added] +8/-0\n  - `auth.py` [added] +11/-0\n  - `billing.py` [added] +5/-0\n  - `cache.go` [added] +15/-0\n  - `render.js` [added] +7/-0",
+    "ocr_configured_url": "http://127.0.0.1:18088/v1/chat/completions",
+    "ocr_llm_test_log": "Source: OCR config file\nURL:    http://127.0.0.1:18088/v1/chat/completions\nModel:  qwen2.5-coder-14b\n{\"name\": \"ocr_selftest\", \"arguments\": {\"note\": \"test\"}}\n✓ Connection test successful\n! Tool-call round trip unverified: the model did not call the test tool",
+    "ocr_native": {
+      "status": "failed",
+      "rc": 1,
+      "elapsed_sec": 161.73,
+      "files_reviewed": 5,
+      "files_failed": 5,
+      "reported_tokens": 79985,
+      "input_tokens": 75338,
+      "output_tokens": 4647,
+      "cache_read_tokens": 59823,
+      "tool_calls_total": 0,
+      "reported_comments": 0,
+      "caught": [],
+      "missed": [
+        "sql_injection",
+        "hardcoded_secret",
+        "bare_except",
+        "go_race_condition",
+        "xss_innerhtml",
+        "div_by_zero"
+      ],
+      "caught_count": 0,
+      "total_bugs": 6,
+      "recall_pct": 0.0,
+      "token_bloat_vs_naive_x": 57.0,
+      "root_cause": "Local Qwen2.5-Coder-14B GGUF printed raw JSON text instead of strict OpenAI tool_calls; ocr llm test flagged 'Tool-call round trip unverified', and ocr review silently retried 5/5 files burning 79,985 tokens (57x naive) with 0 tool calls and 0 findings.",
+      "stdout_tail": "[ocr] Results written to /tmp/ep06_ocr_xprjvbtt/ocr_result.json\n{\n  \"status\": \"failed\",\n  \"llm\": {\"model\": \"qwen2.5-coder-14b\"},\n  \"summary\": {\"files_reviewed\": 5, \"comments\": 0, \"total_tokens\": 79985, \"input_tokens\": 75338, \"output_tokens\": 4647, \"cache_read_tokens\": 59823, \"elapsed\": \"2m42s\"},\n  \"tool_calls\": {\"total\": 0},\n  \"comments\": null\n}\nError: review failed: all 5 file review(s) failed — check your LLM configuration and API key"
+    },
+    "naive_baseline": {
+      "mode": "naive_single_prompt",
+      "elapsed_sec": 24.56,
+      "prompt_tokens": 755,
+      "completion_tokens": 648,
+      "total_tokens": 1403,
+      "caught": [
+        "sql_injection",
+        "hardcoded_secret",
+        "bare_except",
+        "go_race_condition",
+        "xss_innerhtml",
+        "div_by_zero"
+      ],
+      "missed": [],
+      "caught_count": 6,
+      "total_bugs": 6,
+      "recall_pct": 100.0,
+      "preview": "1. SQL Injection in api.py line 6 (use parameterized queries)\n2. Hardcoded JWT Secret in auth.py line 4 (use env var)\n3. Swallowed Exception / admin=True fallback in auth.py\n4. Go concurrent map write race in cache.go (add sync.RWMutex)\n5. DOM XSS via innerHTML in render.js (use textContent)\n6. Divide-by-zero in billing.py when order_count == 0"
+    }
+  },
+  "cost_ledger": {
+    "team_devs": 10,
+    "prs_per_month": 500,
+    "ocr_tokens_per_pr_measured": 79985,
+    "ocr_input_tokens_per_pr": 75338,
+    "ocr_output_tokens_per_pr": 4647,
+    "ocr_cache_read_tokens_per_pr": 59823,
+    "naive_tokens_per_pr_measured": 1403,
+    "coderabbit_annual_usd_mo": 240.0,
+    "coderabbit_monthly_usd_mo": 300.0,
+    "coderabbit_usage_usd_mo": 500.0,
+    "ocr_frontier_3_15_uncached_usd_mo": 147.86,
+    "ocr_glm53_flash_usd_mo": 3.41,
+    "ocr_deepseek_v41_flash_usd_mo": 0.99,
+    "local_l4_1shot_ondemand_usd_mo": 1.5,
+    "ocr_l4_ondemand_runtime_usd_mo": 9.88,
+    "gpu_hourly_usd": 0.44,
+    "savings_flash_vs_coderabbit_monthly_pct": 98.9,
+    "savings_dsv41_vs_coderabbit_monthly_pct": 99.7
+  },
+  "external_citations": {
+    "coderabbit_pricing": "CodeRabbit Essentials/Pro $24/dev annual, $30/dev monthly, ~$1/PR Carrots (2026)",
+    "openrouter_flash_pricing": "deepseek/deepseek-v4.1-flash-1214 $0.02/$0.10, z-ai/glm-5.3-flash $0.075/$0.25 per 1M",
+    "frontier_api_anchor": "Claude Sonnet / GPT-5 class $3.00 input / $15.00 output per 1M tokens (uncached upper bound)"
+  }
+}
