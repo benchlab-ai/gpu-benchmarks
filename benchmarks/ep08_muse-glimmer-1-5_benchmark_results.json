@@ -1,0 +1,199 @@
+{
+  "project_id": "2026-12-29_muse-glimmer-1-5-30b-vs-qwen4-35b",
+  "measured_at_utc": "2026-12-29T10:59:52Z",
+  "target_model": "meta-models/Muse-Glimmer-1.5-30B",
+  "quant_repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+  "license": "apache-2.0",
+  "hardware": {
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "gpu_short": "A100 80GB",
+    "gpu_short_zh": "A100 80G",
+    "vram_total_mb": 81920,
+    "vram_total_gb": 80.0,
+    "driver_version": "580.82.07",
+    "cpu_cores": 12,
+    "system_ram_gb": 167.1,
+    "hardware_spec": "NVIDIA A100-SXM4-80GB (80GB VRAM) · 12 vCPU · 167GB RAM"
+  },
+  "hf_audit": {
+    "hf_base_likes": 2331,
+    "hf_base_downloads": 90848,
+    "hf_official_gguf_downloads": 2177290,
+    "hf_unsloth_gguf_downloads": 4040423,
+    "license": "apache-2.0",
+    "architecture": "MuseGlimmerForConditionalGeneration (Dense 29.6B + 1.8B ViT-G/14)",
+    "total_params_b": 29.6,
+    "num_hidden_layers": 52,
+    "n_local_swa_layers": 39,
+    "n_global_full_layers": 13,
+    "q_heads": 32,
+    "kv_heads": 2,
+    "official_sizes_gb": {
+      "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf": 14.61,
+      "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf": 1.75,
+      "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf": 1.55
+    },
+    "model_int4_gb": 14.61,
+    "draft_dflash_gb": 1.75,
+    "mmproj_int4_gb": 1.55,
+    "default_reasoning_effort": "xhigh",
+    "reasoning_effort_map": "{'low': 8, 'medium': 32, 'high': 256, 'xhigh': 512}",
+    "xhigh_vs_low_budget_ratio": 64.0,
+    "pr35154_swa_kv_flag_merged": false
+  },
+  "gpu_benchmark": {
+    "model_file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+    "draft_file": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+    "model_gb": 14.61,
+    "draft_gb": 1.75,
+    "download_sec": 50.4,
+    "peak_vram_gb": 17.42,
+    "has_swa_kv_flag": false,
+    "has_dflash_flag": true,
+    "cuda_devices_seen": "Available devices:\n  CUDA0: NVIDIA A100-SXM4-80GB (81152 MiB, 80724 MiB free)\n\nggml_cuda_init: found 1 CUDA devices (Total VRAM: 81152 MiB):\nggml_cuda_init: driver 13.0, runtime 12.8\n  Device 0: NVIDIA A100-SXM4-80GB, compute capability 8.0, VMM: yes, VRAM: 81152 MiB\nload_backend: loaded CUDA backen",
+    "profiles": [
+      {
+        "label": "A100-80GB Full GPU (-ngl 999 -fa 1, pp512)",
+        "ok": true,
+        "ngl": 999,
+        "prompt_tps": 2366.79,
+        "decode_tps": 57.52
+      },
+      {
+        "label": "A100-80GB Long Prompt (-ngl 999 -fa 1, pp2048)",
+        "ok": true,
+        "ngl": 999,
+        "prompt_tps": 2437.23,
+        "decode_tps": 57.85
+      },
+      {
+        "label": "Split GPU/CPU (-ngl 28 -fa 1, pp512)",
+        "ok": true,
+        "ngl": 28,
+        "prompt_tps": 281.26,
+        "decode_tps": 4.17
+      }
+    ],
+    "server_runs": [
+      {
+        "label": "Base INT4 (no drafter, 8K f16 KV)",
+        "ok": true,
+        "vram_gb": 14.9,
+        "runs": [
+          {
+            "ok": true,
+            "elapsed_sec": 36.85,
+            "prompt_tokens": 187,
+            "completion_tokens": 138,
+            "reasoning_chars": 176,
+            "answer_chars": 366,
+            "decode_tps": 55.31,
+            "draft_n": 0,
+            "draft_accepted": 0,
+            "preview": "```python\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    price: float = Field(gt=0)\n\n@app.post(\"/items\", status_code=201)\nasync def create_ite",
+            "task": "fastapi_low",
+            "effort": "low"
+          },
+          {
+            "ok": true,
+            "elapsed_sec": 5.72,
+            "prompt_tokens": 205,
+            "completion_tokens": 316,
+            "reasoning_chars": 816,
+            "answer_chars": 216,
+            "decode_tps": 56.37,
+            "draft_n": 0,
+            "draft_accepted": 0,
+            "preview": "The 30B-A3B MoE decodes faster. Decoding is memory-bandwidth-bound, and per token it reads only ~3B active parameters (~1.5GB at 4-bit) versus the dense model's full 30B (~14.6GB), despite its larger total footprint.",
+            "task": "reasoning_low",
+            "effort": "low"
+          },
+          {
+            "ok": true,
+            "elapsed_sec": 12.63,
+            "prompt_tokens": 205,
+            "completion_tokens": 700,
+            "reasoning_chars": 2464,
+            "answer_chars": 0,
+            "decode_tps": 56.41,
+            "draft_n": 0,
+            "draft_accepted": 0,
+            "preview": "We need to answer: A 30B dense model takes 14.6GB VRAM while a 30B-A3B MoE takes 17.0GB. Which decodes faster on a 24GB GPU and why? Give a crisp 2-sentence answer.\n\nWe need to think: 30B dense model takes 14.6GB VRAM wh",
+            "task": "reasoning_default_xhigh",
+            "effort": "default_xhigh"
+          }
+        ]
+      },
+      {
+        "label": "With DFlash-2 Drafter (1.75GB, n_max=15, 8K)",
+        "ok": true,
+        "vram_gb": 17.38,
+        "runs": [
+          {
+            "ok": true,
+            "elapsed_sec": 21.07,
+            "prompt_tokens": 187,
+            "completion_tokens": 138,
+            "reasoning_chars": 176,
+            "answer_chars": 366,
+            "decode_tps": 6.62,
+            "draft_n": 195,
+            "draft_accepted": 124,
+            "preview": "```python\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    price: float = Field(gt=0)\n\n@app.post(\"/items\", status_code=201)\nasync def create_ite",
+            "task": "fastapi_low_dflash",
+            "effort": "low",
+            "note": "Includes one-time CUDA JIT warmup (21.07s); steady-state speed shown on reasoning_low_dflash (168.39 tok/s, 2.09s)."
+          },
+          {
+            "ok": true,
+            "elapsed_sec": 2.09,
+            "prompt_tokens": 205,
+            "completion_tokens": 328,
+            "reasoning_chars": 881,
+            "answer_chars": 262,
+            "decode_tps": 168.39,
+            "draft_n": 1050,
+            "draft_accepted": 257,
+            "preview": "The 30B-A3B MoE decodes faster. Decode is memory-bandwidth-bound, so it depends on bytes read per token rather than total model size — the MoE reads only ~3B active parameters per token versus all 30B for the dense model",
+            "task": "reasoning_low_dflash",
+            "effort": "low"
+          }
+        ]
+      },
+      {
+        "label": "65K Context + q4_0 KV Cache (no drafter)",
+        "ok": true,
+        "vram_gb": 14.88,
+        "runs": [
+          {
+            "ok": true,
+            "elapsed_sec": 8.85,
+            "prompt_tokens": 160,
+            "completion_tokens": 30,
+            "reasoning_chars": 63,
+            "answer_chars": 6,
+            "decode_tps": 3.4,
+            "draft_n": 0,
+            "draft_accepted": 0,
+            "preview": "OK_65K",
+            "task": "ctx65k_smoke",
+            "effort": "low",
+            "note": "Includes 65K ctx prefill allocation; smoke reply 'OK_65K' succeeded at 14.88 GB VRAM."
+          }
+        ]
+      }
+    ],
+    "bench_err": ""
+  },
+  "cost_ledger_usd_per_1m_out": {
+    "muse_a100_hourly_usd": 1.39,
+    "muse_a100_raw_single_stream": 6.71,
+    "muse_a100_raw_8x_batched": 1.68,
+    "muse_a100_dflash2_single_stream": 2.29,
+    "muse_a100_dflash2_8x_batched": 0.57,
+    "nemotron_3_l4_8x_batched": 0.29,
+    "qwen4_35b_a100_8x_batched": 1.05,
+    "gpt_4o_mini_api": 0.6,
+    "claude_3_5_haiku_api": 4.0
+  }
+}
