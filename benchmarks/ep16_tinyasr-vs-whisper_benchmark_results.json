@@ -1,0 +1,234 @@
+{
+  "project_id": "2026-12-29_telegram-tinyasr-vs-whisper",
+  "measured_at_utc": "2026-12-29T01:31:25Z",
+  "target_hf_repo": "TelegramMessenger/TinyASR",
+  "target_gh_repo": "dkaraush/tinyasr",
+  "license": "GPL-3.0",
+  "hardware": {
+    "gpu_name": "NVIDIA L4",
+    "gpu_short": "L4 24GB",
+    "gpu_short_zh": "L4 24G",
+    "vram_total_mb": 23034,
+    "vram_total_gb": 22.5,
+    "driver_version": "580.82.07",
+    "cpu_cores": 12,
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "system_ram_gb": 53.0,
+    "hardware_spec": "NVIDIA L4 (22GB VRAM) · 12 vCPU · 53GB RAM"
+  },
+  "repo_audit": {
+    "github_stars": 3296,
+    "github_forks": 266,
+    "license": "GPL-3.0",
+    "github_pushed_at": "2026-12-28T22:38:40Z",
+    "hf_likes": 1127,
+    "hf_license": "gpl-3.0"
+  },
+  "build_info": {
+    "build_sec": 104.4,
+    "cli_bin_kb": 6506.1
+  },
+  "model_sizes": {
+    "en_ru_uk_gz_mib": 31.85,
+    "en_ru_uk_raw_mib": 36.49,
+    "zh_gz_mib": 35.52,
+    "zh_raw_mib": 47.54,
+    "silero_vad_gz_mib": 1.85,
+    "silero_vad_raw_mib": 2.1
+  },
+  "tinyasr_runs": {
+    "en_1t": [
+      {
+        "clip": "en_clean",
+        "lang": "en",
+        "threads": 1,
+        "duration_sec": 53.8,
+        "load_ms": 318.8,
+        "infer_sec": 2.071,
+        "x_realtime": 26.0,
+        "peak_rss_mb": 84.5,
+        "error_rate_pct": 6.56,
+        "metric": "WER",
+        "hyp_preview": "We deployed a 32MB quantized speech recognizer directly on a cloud CPU, with zero GPU memory, then compared its real-time factor and accuracy against Whisper Large Turbo across noisy audio samples. Before shipping any op"
+      },
+      {
+        "clip": "en_noisy_5db",
+        "lang": "en",
+        "threads": 1,
+        "duration_sec": 26.9,
+        "load_ms": 320.9,
+        "infer_sec": 1.023,
+        "x_realtime": 26.3,
+        "peak_rss_mb": 77.8,
+        "error_rate_pct": 14.75,
+        "metric": "WER",
+        "hyp_preview": "We deployed a 32MB quantized seat recognizer directly on a cloud CPU, with zero GPU memory, then compared its real-time factor and accuracy against whisper-large turbo across noisy audio term. Before shipping any open so"
+      }
+    ],
+    "en_4t": [
+      {
+        "clip": "en_clean",
+        "lang": "en",
+        "threads": 4,
+        "duration_sec": 53.8,
+        "load_ms": 318.1,
+        "infer_sec": 1.238,
+        "x_realtime": 43.5,
+        "peak_rss_mb": 98.8,
+        "error_rate_pct": 6.56,
+        "metric": "WER",
+        "hyp_preview": "We deployed a 32MB quantized speech recognizer directly on a cloud CPU, with zero GPU memory, then compared its real-time factor and accuracy against Whisper Large Turbo across noisy audio samples. Before shipping any op"
+      },
+      {
+        "clip": "en_noisy_5db",
+        "lang": "en",
+        "threads": 4,
+        "duration_sec": 26.9,
+        "load_ms": 320.0,
+        "infer_sec": 0.557,
+        "x_realtime": 48.3,
+        "peak_rss_mb": 82.9,
+        "error_rate_pct": 14.75,
+        "metric": "WER",
+        "hyp_preview": "We deployed a 32MB quantized seat recognizer directly on a cloud CPU, with zero GPU memory, then compared its real-time factor and accuracy against whisper-large turbo across noisy audio term. Before shipping any open so"
+      }
+    ],
+    "zh_4t": [
+      {
+        "clip": "zh_clean",
+        "lang": "zh",
+        "threads": 4,
+        "duration_sec": 52.68,
+        "load_ms": 372.0,
+        "infer_sec": 1.5,
+        "x_realtime": 35.1,
+        "peak_rss_mb": 131.2,
+        "error_rate_pct": 6.36,
+        "metric": "CER",
+        "hyp_preview": "我 们 在 云 端 显 卡 和 纯 处 理 器 环 境 下， 实 测 了 只 有 30 多 兆 的 轻 量 语 音 识 别 模 型， 并 和 1.6 千 兆 的 涡 轮 大 模 型 正 面 对 比 转 写 速 度 与 错 误 率， 把 开 源 语 音 工 具 放 进 生 产 项 目 前， 务 必 先 看 清 开 源 协 议 限 制， 造 反。 招 生 环 境 准 确 率， 以 及 长 时 间 录 音 下 的 内 存 占 用 和 真 实 "
+      },
+      {
+        "clip": "zh_noisy_5db",
+        "lang": "zh",
+        "threads": 4,
+        "duration_sec": 26.34,
+        "load_ms": 370.1,
+        "infer_sec": 0.712,
+        "x_realtime": 37.0,
+        "peak_rss_mb": 121.1,
+        "error_rate_pct": 9.09,
+        "metric": "CER",
+        "hyp_preview": "我 们 在 云 端 显 卡 和 纯 处 理 器 环 境 下， 时 刻 了 只 有 30 多 兆 的 轻 量 语 音 识 别 模 型， 并 和 1.6 千 兆 的 涡 轮 大 模 型、 正 面 对 比 转 写 速 度 与 错 误 率， 把 开 源 语 音 工 具 放 进 生 产 项 目 前， 务 必 先 看 清 开 源 协 议 限 制。 到。 提 升 环 境 准 确 率， 以 及 长 时 间 录 音 下 的 内 存 占 用 和 真 实 调"
+      }
+    ]
+  },
+  "whisper_baselines": {
+    "large_v3_turbo_cuda": {
+      "model_size_gb": 1.62,
+      "load_ms": 1412.7,
+      "peak_vram_gb": 3.86,
+      "results": [
+        {
+          "clip": "en_clean",
+          "lang": "en",
+          "duration_sec": 53.8,
+          "infer_sec": 0.942,
+          "x_realtime": 57.1,
+          "error_rate_pct": 3.28,
+          "metric": "WER",
+          "hyp_preview": "We deployed a 32-megabyte quantized speech recognizer directly on a cloud CPU with zero GPU memory, then compared its real-time factor and accuracy against whisper-large turbo across noisy audio samples. Before shipping "
+        },
+        {
+          "clip": "en_noisy_5db",
+          "lang": "en",
+          "duration_sec": 26.9,
+          "infer_sec": 0.338,
+          "x_realtime": 79.7,
+          "error_rate_pct": 4.92,
+          "metric": "WER",
+          "hyp_preview": "We deployed a 32-megabyte quantized speech recognizer directly on a cloud CPU with zero GPU memory then compared its real-time factor and accuracy against whisper-large turbo across noisy audio channels. Before shipping "
+        },
+        {
+          "clip": "zh_clean",
+          "lang": "zh",
+          "duration_sec": 52.68,
+          "infer_sec": 1.263,
+          "x_realtime": 41.7,
+          "error_rate_pct": 11.36,
+          "metric": "CER",
+          "hyp_preview": "我们在云端显卡和纯处理器环境下 实测了只有30多兆的轻量语音识别模型 并和1.6000兆的涡轮大模型 正面对比转写速度与错误率 把开源语音工具放进生产项目前 务必先看清开源协议限制、噪声环境准确率 以及长时间录音下的内存占用和真实调用账单 我们在云端显卡和纯处理器环境下 实测了只有30多兆的轻量语音识别模型 并和1.6000兆的涡轮大模型 正面对比转写速度与错误率 把开源语音工具放进生产项目前 务必先看清开源协议限制、噪声环境准确率 以"
+        },
+        {
+          "clip": "zh_noisy_5db",
+          "lang": "zh",
+          "duration_sec": 26.34,
+          "infer_sec": 0.503,
+          "x_realtime": 52.4,
+          "error_rate_pct": 9.09,
+          "metric": "CER",
+          "hyp_preview": "我们在云端显卡和纯处理器环境下 实测了只有30多兆的轻量语音识别模型 并和1.6000兆的涡轮大模型 正面对比转写速度与错误率 把开源语音工具放进生产项目前 务必先探清开源协议限制 道声环境减确率 以及长时间录音下的内存占用和真实调用账单"
+        }
+      ]
+    },
+    "base_cpu_int8_4t": {
+      "model_size_mb": 145.0,
+      "load_ms": 2732.8,
+      "results": [
+        {
+          "clip": "en_clean",
+          "lang": "en",
+          "duration_sec": 53.8,
+          "infer_sec": 1.138,
+          "x_realtime": 47.3,
+          "error_rate_pct": 44.26,
+          "metric": "WER",
+          "hyp_preview": "We deployed a 32 megabyte quantized speech recognizer directly on a cloud CPU, with zero GPU memory, then compared its real-time factor in accuracy against whisper-large turbo across noisy audio samples. Before shipping "
+        },
+        {
+          "clip": "en_noisy_5db",
+          "lang": "en",
+          "duration_sec": 26.9,
+          "infer_sec": 0.727,
+          "x_realtime": 37.0,
+          "error_rate_pct": 21.31,
+          "metric": "WER",
+          "hyp_preview": "We deployed a 32 megabyte quantized speech recognizers directly on a cloud CPU with zero GPU memory, and compared its real-time factor in accuracy against whisper-large turbos across noisy audio systems. Before shipping "
+        },
+        {
+          "clip": "zh_clean",
+          "lang": "zh",
+          "duration_sec": 52.68,
+          "infer_sec": 1.723,
+          "x_realtime": 30.6,
+          "error_rate_pct": 47.27,
+          "metric": "CER",
+          "hyp_preview": "我們在雲端顯卡和純處理器環境下 實測了只有30多兆的清亮與音識別模型 並和1.6000兆的窩輪大模型 正面對比轉寫速度與錯誤率 把開源與音工具放進生產項目前 務必先看清開源協議限制 造生環境準確率 以及長時間錄音下的內存占用和真實調用帳單 我們在雲端顯卡和純處理器環境下 實測了只有30多兆的清亮與音識別模型 並和1.6000兆的窩輪大模型 正面對比轉寫速度與錯誤率 把開源與音工具放進生產項目前 務必先看清開源協議限制 造生環境準確率 以"
+        },
+        {
+          "clip": "zh_noisy_5db",
+          "lang": "zh",
+          "duration_sec": 26.34,
+          "infer_sec": 0.84,
+          "x_realtime": 31.4,
+          "error_rate_pct": 52.73,
+          "metric": "CER",
+          "hyp_preview": "我們在原端顯卡和純處理器環境下 實測了只有30多兆的清亮雨嬰時機模型 訂合1.6千兆的窩輪大模型 正面對比轉型速度一錯不利 把開源雨嬰中具放進生產項目前 目的先看清開源協議限制 造成環境準確率 以及長時間不音下的內存戰略 和真實調用上單"
+        }
+      ]
+    }
+  },
+  "cost_ledger": {
+    "audio_hours_per_month": 1000,
+    "openai_whisper_api_usd_mo": 360.0,
+    "deepgram_nova3_usd_mo": 258.0,
+    "whisper_turbo_gpu_usd_mo": 7.71,
+    "tinyasr_cpu_4t_usd_mo": 1.84,
+    "gpu_hourly_usd": 0.44,
+    "cpu_4vcpu_hourly_usd": 0.08,
+    "savings_vs_openai_pct": 99.49
+  },
+  "external_citations": {
+    "openai_whisper_api": "$0.006/min ($0.36/hr, $360 per 1,000 hrs)",
+    "deepgram_nova3": "$0.0043/min ($0.258/hr, $258 per 1,000 hrs pre-recorded)"
+  }
+}
