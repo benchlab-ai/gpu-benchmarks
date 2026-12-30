@@ -1,0 +1,273 @@
+{
+  "project_id": "2026-12-29_nemochonk-nano-95b-a7b-reality-check",
+  "measured_at_utc": "2026-12-29T23:55:47Z",
+  "target_model": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "quant_repo": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+  "license": "Mistral 5 Ecosystem Open-Weight License (modified MIT; MaaS & $1B revenue cap)",
+  "hardware": {
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "gpu_short": "A100 40GB",
+    "gpu_short_zh": "A100 40G",
+    "vram_total_mb": 40960,
+    "vram_total_gb": 40.0,
+    "driver_version": "580.82.07",
+    "cpu_cores": 12,
+    "system_ram_gb": 83.5,
+    "hardware_spec": "NVIDIA A100-SXM4-40GB (40GB VRAM) · 12 vCPU · 84GB RAM"
+  },
+  "hf_audit": {
+    "hf_base_likes": 3168,
+    "hf_base_downloads": 57587,
+    "hf_unsloth_gguf_downloads": 3745289,
+    "hf_unsloth_gguf_likes": 761,
+    "license_name": "Mistral 5 Ecosystem Open-Weight License (modified MIT; MaaS & $1B revenue cap)",
+    "total_params_b": 95.2,
+    "active_params_b": 6.7,
+    "n_layers": 72,
+    "n_heads": 16,
+    "n_kv_heads": 1,
+    "head_dim": 256,
+    "vocab_size": 262144,
+    "max_position_embeddings": 1048576,
+    "nope": "nope",
+    "dsa_topk": 2048,
+    "gguf_sizes_gb": {
+      "NemoChonk-Nano-95B-A7B-Preview-UD-IQ2_XXS.gguf": 24.92,
+      "NemoChonk-Nano-95B-A7B-Preview-UD-IQ3_XXS.gguf": 38.56,
+      "NemoChonk-Nano-95B-A7B-Preview-UD-Q2_K_XL.gguf": 35.69,
+      "NemoChonk-Nano-95B-A7B-Preview-UD-Q3_K_XL.gguf": 46.48,
+      "UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf": 46.12,
+      "UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00002-of-00002.gguf": 3.59,
+      "UD-Q8_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q8_K_XL-00001-of-00002.gguf": 46.53,
+      "UD-Q8_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q8_K_XL-00002-of-00002.gguf": 7.51,
+      "mmproj-BF16.gguf": 3.14,
+      "mmproj-F16.gguf": 3.11,
+      "mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf": 3.29,
+      "mtp/mtp-NemoChonk-Nano-95B-A7B-Preview-BF16.gguf": 4.76
+    },
+    "open_llama_cpp_prs": {
+      "pr_35165": {
+        "state": "open",
+        "merged": false,
+        "title": "model : enable tensor parallelism (-sm tensor) for NemoChonk"
+      },
+      "pr_35176": {
+        "state": "open",
+        "merged": false,
+        "title": "model : pass indexer_top_k as n_kv_max for NemoChonk"
+      },
+      "pr_35744": {
+        "state": "open",
+        "merged": false,
+        "title": "model : support d2t draft-vocab trim for NemoChonk MTP"
+      },
+      "pr_36099": {
+        "state": "open",
+        "merged": false,
+        "title": "model : nemochonk : record layer inputs for draft models"
+      }
+    }
+  },
+  "gpu_benchmark": {
+    "llama_server_version": "version: 1.2.0-dev (build 13808, commit 3e9bf4a13)\nbuilt with GNU 13.3.0 for Linux x86_64",
+    "mtp_flags_seen": [
+      "--model-draft",
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-max"
+    ],
+    "iq2_file": "NemoChonk-Nano-95B-A7B-Preview-UD-IQ2_XXS.gguf",
+    "q2xl_file": "NemoChonk-Nano-95B-A7B-Preview-UD-Q2_K_XL.gguf",
+    "mtp_file": "mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf",
+    "iq2_gb": 24.92,
+    "mtp_gb": 3.29,
+    "download_sec": 89.8,
+    "peak_vram_gb": 36.34,
+    "cuda_devices_seen": "Available devices:\n  CUDA0: NVIDIA A100-SXM4-40GB (40441 MiB, 40013 MiB free)\n\nggml_cuda_init: found 1 CUDA devices (Total VRAM: 40441 MiB):\nggml_cuda_init: driver 13.0, runtime 12.8\n  Device 0: NVIDIA A100-SXM4-40GB, compute capability 8.0, VMM: yes, VRAM: 40441 MiB\nload_backend: loaded CUDA backen",
+    "profiles": [
+      {
+        "label": "UD-IQ2_XXS A100-40GB Full GPU (-ngl 999, pp512)",
+        "ok": true,
+        "ngl": 999,
+        "prompt_tps": 2147.11,
+        "decode_tps": 112.72
+      },
+      {
+        "label": "UD-IQ2_XXS A100-40GB Long Prompt (-ngl 999, pp2048)",
+        "ok": true,
+        "ngl": 999,
+        "prompt_tps": 2292.94,
+        "decode_tps": 113.79
+      },
+      {
+        "label": "UD-IQ2_XXS Split GPU/CPU (-ngl 36, pp512)",
+        "ok": true,
+        "ngl": 36,
+        "prompt_tps": 820.87,
+        "decode_tps": 34.29
+      },
+      {
+        "label": "UD-Q2_K_XL A100-40GB Full GPU (-ngl 999, pp512)",
+        "ok": true,
+        "ngl": 999,
+        "prompt_tps": 2269.2,
+        "decode_tps": 99.56
+      }
+    ],
+    "server_runs": [
+      {
+        "label": "UD-IQ2_XXS Base (no MTP, 8K)",
+        "ok": true,
+        "vram_gb": 25.46,
+        "runs": [
+          {
+            "ok": true,
+            "elapsed_sec": 97.2,
+            "prompt_tokens": 46,
+            "completion_tokens": 357,
+            "reasoning_chars": 1061,
+            "answer_chars": 346,
+            "decode_tps": 110.13,
+            "draft_n": 0,
+            "draft_accepted": 0,
+            "preview": "```python\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    price: float = Field(gt=0)\n\n@app.post(\"/items\", status_code=201)\nasync def create_ite",
+            "task": "warmup_code",
+            "effort": "low"
+          },
+          {
+            "ok": true,
+            "elapsed_sec": 5.52,
+            "prompt_tokens": 70,
+            "completion_tokens": 600,
+            "reasoning_chars": 2004,
+            "answer_chars": 0,
+            "decode_tps": 112.28,
+            "draft_n": 0,
+            "draft_accepted": 0,
+            "preview": "I need to respond to the user. Should think carefully. User asks: \"A 95B-A7B MoE uses 25GB at 2-bit while a 30B dense uses 15GB at 4-bit. Which decodes faster on an A100-40GB and why? Give a crisp 2-sentence answer.\"\n\nI'",
+            "task": "reasoning_low",
+            "effort": "low"
+          },
+          {
+            "ok": true,
+            "elapsed_sec": 5.54,
+            "prompt_tokens": 70,
+            "completion_tokens": 600,
+            "reasoning_chars": 1779,
+            "answer_chars": 0,
+            "decode_tps": 112.31,
+            "draft_n": 0,
+            "draft_accepted": 0,
+            "preview": "I need respond to user. Should analyze carefully. User: \"A 95B-A7B MoE uses 25GB at 2-bit while a 30B dense uses 15GB at 4-bit. Which decodes faster on an A100-40GB and why? Give a crisp 2-sentence answer.\"\n\nI need deter",
+            "task": "reasoning_default_high",
+            "effort": "default_high"
+          }
+        ]
+      },
+      {
+        "label": "UD-IQ2_XXS + MTP Q8_0 (3.29GB, 8K)",
+        "ok": true,
+        "vram_gb": 28.02,
+        "runs": [
+          {
+            "ok": true,
+            "elapsed_sec": 22.55,
+            "prompt_tokens": 46,
+            "completion_tokens": 400,
+            "reasoning_chars": 1514,
+            "answer_chars": 142,
+            "decode_tps": 143.97,
+            "draft_n": 427,
+            "draft_accepted": 256,
+            "preview": "```python\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n\nclass ItemIn(BaseModel):\n    name: str\n    price",
+            "task": "warmup_code_mtp",
+            "effort": "low"
+          },
+          {
+            "ok": true,
+            "elapsed_sec": 4.49,
+            "prompt_tokens": 70,
+            "completion_tokens": 600,
+            "reasoning_chars": 2058,
+            "answer_chars": 0,
+            "decode_tps": 139.93,
+            "draft_n": 678,
+            "draft_accepted": 373,
+            "preview": "I should respond with a crisp 2-sentence answer. Should reason. 95B-A7B MoE 25GB at 2-bit, 30B dense 15GB at 4-bit. A100-40GB. Which decodes faster and why? Likely 30B dense faster because smaller memory footprint 15GB v",
+            "task": "reasoning_low_mtp",
+            "effort": "low"
+          },
+          {
+            "ok": true,
+            "elapsed_sec": 4.01,
+            "prompt_tokens": 30,
+            "completion_tokens": 500,
+            "reasoning_chars": 2257,
+            "answer_chars": 0,
+            "decode_tps": 130.48,
+            "draft_n": 597,
+            "draft_accepted": 298,
+            "preview": "I need to respond to the user: \"Write a thread-safe Python LRU cache decorator in under 25 lines.\" I'll produce code under 25 lines, thread-safe LRU cache decorator. Should think carefully. I'll likely provide concise co",
+            "task": "code_steady_mtp",
+            "effort": "low"
+          }
+        ]
+      },
+      {
+        "label": "UD-IQ2_XXS 65K Context + q4_0 KV",
+        "ok": true,
+        "vram_gb": 25.72,
+        "runs": [
+          {
+            "ok": true,
+            "elapsed_sec": 9.81,
+            "prompt_tokens": 23,
+            "completion_tokens": 29,
+            "reasoning_chars": 103,
+            "answer_chars": 6,
+            "decode_tps": 3.46,
+            "draft_n": 0,
+            "draft_accepted": 0,
+            "preview": "OK_65K",
+            "task": "ctx65k_smoke",
+            "effort": "low"
+          }
+        ]
+      },
+      {
+        "label": "UD-IQ2_XXS 131K Context + q4_0 KV",
+        "ok": true,
+        "vram_gb": 26.01,
+        "runs": [
+          {
+            "ok": true,
+            "elapsed_sec": 0.68,
+            "prompt_tokens": 23,
+            "completion_tokens": 31,
+            "reasoning_chars": 112,
+            "answer_chars": 7,
+            "decode_tps": 98.02,
+            "draft_n": 0,
+            "draft_accepted": 0,
+            "preview": "OK_131K",
+            "task": "ctx131k_smoke",
+            "effort": "low"
+          }
+        ]
+      }
+    ]
+  },
+  "cost_ledger_usd_per_1m_out": {
+    "nemochonk_a100_40gb_hourly_usd": 0.79,
+    "nemochonk_raw_single_stream": 1.95,
+    "nemochonk_raw_8x_batched": 0.49,
+    "nemochonk_mtp_single_stream": 1.57,
+    "nemochonk_mtp_8x_batched": 0.39,
+    "muse_1_5_dflash2_a100_8x": 0.57,
+    "qwen4_35b_a100_8x": 1.05,
+    "nemotron_3_l4_8x": 0.29,
+    "gpt_4o_mini_api": 0.6,
+    "claude_3_5_haiku_api": 4.0,
+    "note": "Recomputed from real steady-state MTP decode 139.93 tok/s (warmup 143.97, code 130.48) on $0.79/hr A100-40GB; raw 112.72 tok/s = $1.95 single / $0.49 8x."
+  }
+}
