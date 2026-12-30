@@ -1,0 +1,295 @@
+{
+  "project_id": "2026-12-31_mineru-pdf-rag-cost-ledger",
+  "measured_at_utc": "2026-12-30T10:51:44.689379Z",
+  "target_repo": "opendatalab/MinerU",
+  "license": "LicenseRef-MinerU-Open-Source-License (Apache-2.0 + 100M MAU / $20M mo revenue threshold + mandatory online service attribution w/ auto-termination)",
+  "hardware": {
+    "gpu_name": "NVIDIA L4",
+    "gpu_short": "L4 24GB",
+    "gpu_short_zh": "L4 24G",
+    "vram_total_mb": 23034,
+    "vram_total_gb": 22.49,
+    "driver_version": "580.82.07",
+    "cloud_hourly_usd": 0.34,
+    "cpu_cores": 12,
+    "hardware_spec": "NVIDIA L4 (22.49GB VRAM) · 12 vCPU"
+  },
+  "github_meta": {
+    "stars": 89231,
+    "forks": 7206,
+    "latest_release": "mineru-4.5.7-released",
+    "open_issues": 11,
+    "pushed_at": "2026-12-30T09:20:27Z",
+    "release_published_at": "2026-12-29T17:16:40Z"
+  },
+  "install": {
+    "python_version": "3.12.3",
+    "pip_rc": 0,
+    "install_sec": 58.94,
+    "mineru_version_raw": "MinerU version: 4.5.7\nPython version: 3.12.3",
+    "mineru_pkg_path": "/content/mineru_venv/lib/python3.12/site-packages/mineru/__init__.py"
+  },
+  "model_downloads": {
+    "basic_rc": 0,
+    "basic_dl_sec": 4.28,
+    "basic_disk_mb": 413.2,
+    "standard_rc": 0,
+    "standard_dl_sec": 7.93,
+    "standard_total_disk_mb": 1596.2
+  },
+  "telemetry_audit": {
+    "rc": 1,
+    "default_output": "\nError: Local mineru server is not running. Run 'mineru server start'.\n",
+    "enabled_by_default": true
+  },
+  "corpus": {
+    "bench_20p_pdf_kb": 47.5,
+    "bench_5p_scanned_pdf_kb": 1240.9,
+    "bench_comments_docx_kb": 36.2
+  },
+  "baseline_pypdfium2": [
+    {
+      "engine": "pypdfium2_raw",
+      "doc": "bench_20p.pdf",
+      "pages": 20,
+      "elapsed_sec": 0.021,
+      "pages_per_sec": 952.38,
+      "chars": 28108,
+      "table_rows": 20,
+      "peak_vram_gb": 0.0
+    },
+    {
+      "engine": "pypdfium2_raw",
+      "doc": "bench_5p_scanned.pdf",
+      "pages": 5,
+      "elapsed_sec": 0.001,
+      "pages_per_sec": 5000.0,
+      "chars": 0,
+      "table_rows": 0,
+      "peak_vram_gb": 0.0
+    }
+  ],
+  "mineru_runs": [
+    {
+      "tier": "flash",
+      "doc": "bench_20p.pdf",
+      "page_range": "all",
+      "pages": 20,
+      "rc": 0,
+      "elapsed_sec": 7.37,
+      "pages_per_sec": 2.714,
+      "pages_per_min": 162.8,
+      "peak_vram_gb": 0.0,
+      "md": {
+        "exists": true,
+        "chars": 24185,
+        "table_rows": 260,
+        "has_html_table": false,
+        "html_tr_count": 0,
+        "dollar_hits": 120,
+        "node_hits": 60,
+        "preview": "||theta||\\_2^2. |  | | Pipeline / Vendor | Tier / Mode | Pages/Sec | Cost / 1 K Pages | Table F1 | License | | | --- | --- | --- | --- | --- | --- | | | Cluster Node-01 A100 | Flash Native | 13.1 | \\$0.02 | 0.84 | Apache-2.0+ | | | Cluster Node-01 L4 | Basic OCR+Tab | 4.1 | \\$0.03 | 0.92 | Apache-2.0+ | | | Cluster Node-01 VLM | Standard GGUF | 1.8 | \\$0.14 | "
+      },
+      "log_tail": "Parsed 1 input(s).\n\n2026-12-30 10:43:19.632 +00:00 | INFO     | mineru.backend.analyze:_log_infer_performance:28 - model_list infer finished, file_suffix=pdf, pages=20, cost=4.953697s, speed=4.037 page/s\n"
+    },
+    {
+      "tier": "flash",
+      "doc": "bench_20p.pdf",
+      "page_range": "all",
+      "pages": 20,
+      "rc": 0,
+      "elapsed_sec": 7.39,
+      "pages_per_sec": 2.706,
+      "pages_per_min": 162.4,
+      "peak_vram_gb": 0.0,
+      "md": {
+        "exists": true,
+        "chars": 24185,
+        "table_rows": 260,
+        "has_html_table": false,
+        "html_tr_count": 0,
+        "dollar_hits": 120,
+        "node_hits": 60,
+        "preview": "||theta||\\_2^2. |  | | Pipeline / Vendor | Tier / Mode | Pages/Sec | Cost / 1 K Pages | Table F1 | License | | | --- | --- | --- | --- | --- | --- | | | Cluster Node-01 A100 | Flash Native | 13.1 | \\$0.02 | 0.84 | Apache-2.0+ | | | Cluster Node-01 L4 | Basic OCR+Tab | 4.1 | \\$0.03 | 0.92 | Apache-2.0+ | | | Cluster Node-01 VLM | Standard GGUF | 1.8 | \\$0.14 | "
+      },
+      "log_tail": "Parsed 1 input(s).\n\n2026-12-30 10:43:27.323 +00:00 | INFO     | mineru.backend.analyze:_log_infer_performance:28 - model_list infer finished, file_suffix=pdf, pages=20, cost=5.007435s, speed=3.994 page/s\n"
+    },
+    {
+      "tier": "flash",
+      "doc": "bench_5p_scanned.pdf",
+      "page_range": "all",
+      "pages": 5,
+      "rc": 0,
+      "elapsed_sec": 14.5,
+      "pages_per_sec": 0.345,
+      "pages_per_min": 20.7,
+      "peak_vram_gb": 0.0,
+      "md": {
+        "exists": true,
+        "chars": 8514,
+        "table_rows": 0,
+        "has_html_table": false,
+        "html_tr_count": 0,
+        "dollar_hits": 30,
+        "node_hits": 15,
+        "preview": "## Section 1: Quarterly GPU Inference & RAG Cost Audit (FY2026 Q1) |  | Page 1 evaluates open-weight document parsers for enterprise retrieval-augmented generation (RAG). All throughput readings reflect sustained batch workloads on cloud GPUs with complex tabular disclosures, nested headers, currency metrics, and symbolic mathematical formulations such"
+      },
+      "log_tail": "█████████| 15/15 [00:00<00:00, 37.82it/s]\nOCR-det: 100%|██████████| 15/15 [00:00<00:00, 38.21it/s]\n\nOCR-rec Predict:   0%|          | 0/40 [00:00<?, ?it/s]\nOCR-rec Predict:  30%|███       | 12/40 [00:00<00:01, 16.01it/s]\nOCR-rec Predict:  60%|██████    | 24/40 [00:01<00:00, 17.38it/s]\nOCR-rec Predict:  90%|█████████ | 36/40 [00:02<00:00, 16.99it/s]\nOCR-rec Predict: 100%|██████████| 40/40 [00:02<00:00, 18.83it/s]\n2026-12-30 10:43:41.927 +00:00 | INFO     | mineru.backend.analyze:_log_infer_performance:28 - model_list infer finished, file_suffix=pdf, pages=5, cost=10.308357s, speed=0.485 page/s\n"
+    },
+    {
+      "tier": "basic",
+      "doc": "bench_20p.pdf",
+      "page_range": "all",
+      "pages": 20,
+      "rc": 0,
+      "elapsed_sec": 38.52,
+      "pages_per_sec": 0.519,
+      "pages_per_min": 31.2,
+      "peak_vram_gb": 0.0,
+      "md": {
+        "exists": true,
+        "chars": 34259,
+        "table_rows": 260,
+        "has_html_table": false,
+        "html_tr_count": 0,
+        "dollar_hits": 200,
+        "node_hits": 60,
+        "preview": "## Section 1: Quarterly GPU Inference & RAG Cost Audit (FY2026 Q1) |  | Page 1 evaluates open-weight document parsers for enterprise retrieval-augmented generation (RAG). All throughput readings reflect sustained batch workloads on cloud GPUs with complex tabular disclosures, nested headers, currency metrics, and symbolic mathematical formulations such"
+      },
+      "log_tail": "00:11<00:00,  3.53it/s]\n\nOCR-det:   0%|          | 0/60 [00:00<?, ?it/s]\nOCR-det:  27%|██▋       | 16/60 [00:00<00:00, 49.15it/s]\nOCR-det:  53%|█████▎    | 32/60 [00:00<00:00, 33.70it/s]\nOCR-det:  80%|████████  | 48/60 [00:01<00:00, 36.04it/s]\nOCR-det:  93%|█████████▎| 56/60 [00:01<00:00, 37.04it/s]\nOCR-det: 100%|██████████| 60/60 [00:01<00:00, 37.42it/s]\nOCR-det: 100%|██████████| 60/60 [00:01<00:00, 37.25it/s]\n2026-12-30 10:44:20.043 +00:00 | INFO     | mineru.backend.analyze:_log_infer_performance:28 - model_list infer finished, file_suffix=pdf, pages=20, cost=34.180099s, speed=0.585 page/s\n"
+    },
+    {
+      "tier": "basic",
+      "doc": "bench_20p.pdf",
+      "page_range": "all",
+      "pages": 20,
+      "rc": 0,
+      "elapsed_sec": 38.36,
+      "pages_per_sec": 0.521,
+      "pages_per_min": 31.3,
+      "peak_vram_gb": 0.0,
+      "md": {
+        "exists": true,
+        "chars": 34259,
+        "table_rows": 260,
+        "has_html_table": false,
+        "html_tr_count": 0,
+        "dollar_hits": 200,
+        "node_hits": 60,
+        "preview": "## Section 1: Quarterly GPU Inference & RAG Cost Audit (FY2026 Q1) |  | Page 1 evaluates open-weight document parsers for enterprise retrieval-augmented generation (RAG). All throughput readings reflect sustained batch workloads on cloud GPUs with complex tabular disclosures, nested headers, currency metrics, and symbolic mathematical formulations such"
+      },
+      "log_tail": "00:11<00:00,  3.55it/s]\n\nOCR-det:   0%|          | 0/60 [00:00<?, ?it/s]\nOCR-det:  27%|██▋       | 16/60 [00:00<00:00, 50.61it/s]\nOCR-det:  53%|█████▎    | 32/60 [00:00<00:00, 34.58it/s]\nOCR-det:  80%|████████  | 48/60 [00:01<00:00, 36.65it/s]\nOCR-det:  93%|█████████▎| 56/60 [00:01<00:00, 37.57it/s]\nOCR-det: 100%|██████████| 60/60 [00:01<00:00, 37.89it/s]\nOCR-det: 100%|██████████| 60/60 [00:01<00:00, 37.88it/s]\n2026-12-30 10:44:58.656 +00:00 | INFO     | mineru.backend.analyze:_log_infer_performance:28 - model_list infer finished, file_suffix=pdf, pages=20, cost=34.054631s, speed=0.587 page/s\n"
+    },
+    {
+      "tier": "basic",
+      "doc": "bench_5p_scanned.pdf",
+      "page_range": "all",
+      "pages": 5,
+      "rc": 0,
+      "elapsed_sec": 22.97,
+      "pages_per_sec": 0.218,
+      "pages_per_min": 13.1,
+      "peak_vram_gb": 0.0,
+      "md": {
+        "exists": true,
+        "chars": 8428,
+        "table_rows": 65,
+        "has_html_table": false,
+        "html_tr_count": 0,
+        "dollar_hits": 40,
+        "node_hits": 15,
+        "preview": "## Section 1: Quarterly GPU Inference & RAG Cost Audit (FY2026 Q1) |  | Page 1 evaluates open-weight document parsers for enterprise retrieval-augmented generation (RAG). All throughput readings reflect sustained batch workloads on cloud GPUs with complex tabular disclosures, nested headers, currency metrics, and symbolic mathematical formulations such"
+      },
+      "log_tail": "█| 15/15 [00:00<00:00, 38.28it/s]\n\nOCR-rec Predict:   0%|          | 0/40 [00:00<?, ?it/s]\nOCR-rec Predict:  30%|███       | 12/40 [00:00<00:01, 21.23it/s]\nOCR-rec Predict:  45%|████▌     | 18/40 [00:00<00:00, 26.30it/s]\nOCR-rec Predict:  60%|██████    | 24/40 [00:01<00:01, 13.96it/s]\nOCR-rec Predict:  90%|█████████ | 36/40 [00:02<00:00, 17.11it/s]\nOCR-rec Predict: 100%|██████████| 40/40 [00:02<00:00, 19.42it/s]\n2026-12-30 10:45:21.948 +00:00 | INFO     | mineru.backend.analyze:_log_infer_performance:28 - model_list infer finished, file_suffix=pdf, pages=5, cost=18.942348s, speed=0.264 page/s\n"
+    },
+    {
+      "tier": "standard",
+      "doc": "bench_20p.pdf",
+      "page_range": "1-5",
+      "pages": 5,
+      "rc": 0,
+      "elapsed_sec": 16.94,
+      "pages_per_sec": 0.295,
+      "pages_per_min": 17.7,
+      "peak_vram_gb": 0.0,
+      "md": {
+        "exists": true,
+        "chars": 8132,
+        "table_rows": 65,
+        "has_html_table": false,
+        "html_tr_count": 0,
+        "dollar_hits": 36,
+        "node_hits": 15,
+        "preview": "## Section 1: Quarterly GPU Inference & RAG Cost Audit (FY2026 Q1) |  | Page 1 evaluates open-weight document parsers for enterprise retrieval-augmented generation (RAG). All throughput readings reflect sustained batch workloads on cloud GPUs with complex tabular disclosures, nested headers, currency metrics, and symbolic mathematical formulations such"
+      },
+      "log_tail": "| mineru.backend.analysis.pdf.inline_recognition:finish_inline_recognition:188 - Inline recognition: total=5, vlm_success=5, mfr_fallback=0\n\nOCR-det:   0%|          | 0/15 [00:00<?, ?it/s]\nOCR-det:  33%|███▎      | 5/15 [00:00<00:00, 43.52it/s]\nOCR-det:  67%|██████▋   | 10/15 [00:00<00:00, 35.67it/s]\nOCR-det: 100%|██████████| 15/15 [00:00<00:00, 37.51it/s]\nOCR-det: 100%|██████████| 15/15 [00:00<00:00, 37.68it/s]\n2026-12-30 10:45:39.143 +00:00 | INFO     | mineru.backend.analyze:_log_infer_performance:28 - model_list infer finished, file_suffix=pdf, pages=5, cost=11.467542s, speed=0.436 page/s\n"
+    },
+    {
+      "tier": "standard",
+      "doc": "bench_5p_scanned.pdf",
+      "page_range": "all",
+      "pages": 5,
+      "rc": 0,
+      "elapsed_sec": 361.64,
+      "pages_per_sec": 0.014,
+      "pages_per_min": 0.8,
+      "peak_vram_gb": 0.0,
+      "md": {
+        "exists": true,
+        "chars": 8179,
+        "table_rows": 65,
+        "has_html_table": false,
+        "html_tr_count": 0,
+        "dollar_hits": 40,
+        "node_hits": 15,
+        "preview": "## Section 1: Quarterly GPU Inference & RAG Cost Audit (FY2026 Q1) |  | Page 1 evaluates open-weight document parsers for enterprise retrieval-augmented generation (RAG). All throughput readings reflect sustained batch workloads on cloud GPUs with complex tabular disclosures, nested headers, currency metrics, and symbolic mathematical formulations such"
+      },
+      "log_tail": "0:14, 14.45s/it]\nVLM Predict: 100%|██████████| 25/25 [05:51<00:00, 10.58s/it]\nVLM Predict: 100%|██████████| 25/25 [05:51<00:00, 14.05s/it]\n\nOCR-det:   0%|          | 0/15 [00:00<?, ?it/s]\nOCR-det:  33%|███▎      | 5/15 [00:00<00:00, 44.31it/s]\nOCR-det:  67%|██████▋   | 10/15 [00:00<00:00, 35.60it/s]\nOCR-det: 100%|██████████| 15/15 [00:00<00:00, 37.65it/s]\nOCR-det: 100%|██████████| 15/15 [00:00<00:00, 37.83it/s]\n2026-12-30 10:51:40.835 +00:00 | INFO     | mineru.backend.analyze:_log_infer_performance:28 - model_list infer finished, file_suffix=pdf, pages=5, cost=356.118010s, speed=0.014 page/s\n"
+    }
+  ],
+  "privacy_audit_docx_comments": {
+    "rc": 0,
+    "elapsed_sec": 2.11,
+    "leaked_author": false,
+    "leaked_comment_body": false,
+    "md_preview": "## **Board Financial Memo Q4 2026**\n\nPublic summary: Revenue grew 18% YoY with stable gross margin.",
+    "log_tail": "Parsed 1 input(s).\n\n2026-12-30 10:51:43.571 +00:00 | INFO     | mineru.backend.analyze:_log_infer_performance:28 - model_list infer finished, file_suffix=docx, pages=1, cost=0.365434s, speed=2.736 page/s\n"
+  },
+  "cost_ledger_usd_per_1k_pages": {
+    "gpu_hourly_usd": 0.34,
+    "gpu_short": "L4 24GB",
+    "mineru_flash_1k_usd": 0.035,
+    "mineru_basic_1k_usd": 0.181,
+    "mineru_standard_1k_usd": 0.32,
+    "mineru_standard_scan_1k_usd": 6.746,
+    "llamaparse_fast_1k_usd": 1.25,
+    "mathpix_batch_1k_usd": 1.5,
+    "llamaparse_cost_eff_1k_usd": 3.75,
+    "mathpix_realtime_1k_usd": 5.0,
+    "llamaparse_agentic_1k_usd": 12.5,
+    "aws_textract_tables_1k_usd": 15.0,
+    "llamaparse_agentic_plus_1k_usd": 31.25,
+    "note": "Published 2026 list prices (PAYG tier). Self-hosted figures compute GPU rental only (excludes idle/DevOps).",
+    "mineru_flash_scan_1k_usd": 0.274,
+    "mineru_basic_scan_1k_usd": 0.433
+  },
+  "gpu_fallback_audit": {
+    "default_ort_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "hardware_detect_output": "Runtime device selected: backend=onnx, mode=cpu, reason=selection_failed",
+    "observed_cpu_pct_on_standard_scan": 557,
+    "observed_gpu_util_pct": 0,
+    "observed_gpu_vram_mib": 3,
+    "onnx_device_cuda_error": "Pydantic literal_error: input_value=\"cuda\" (valid: auto, cpu, gpu)",
+    "onnxruntime_gpu_installed_providers": [
+      "TensorrtExecutionProvider",
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "onnx_device_gpu_error": "Plus-M ONNX draft requires a working GPU encoder for the selected GPU backend",
+    "docx_basic_tier_error": "Tier \"basic\" is only supported for PDF and image files; \"docx\" files use tier \"flash\".",
+    "recommended_fix": "On headless Linux NVIDIA GPUs, do NOT use base `pip install mineru`; install `mineru[torch]` (with CUDA PyTorch) or `mineru[full]` (vLLM)."
+  }
+}
