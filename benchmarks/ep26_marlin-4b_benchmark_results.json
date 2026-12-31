@@ -1,0 +1,1289 @@
+{
+  "project_id": "2026-12-30_marlin-4b-vs-mistral-24b-reality-check",
+  "measured_at_utc": "2026-12-31T11:15:40.208091+00:00",
+  "target_model": "SimeronAI/Marlin-4B",
+  "baseline_model": "Qwen/Qwen3.5-4B",
+  "license": "Apache-2.0",
+  "release_created_utc": "2026-12-29T10:21:28Z",
+  "paper": "arXiv:2612.39723",
+  "llama_build": "b13797",
+  "hardware": {
+    "gpu_name": "NVIDIA L4",
+    "gpu_short": "L4 24GB",
+    "gpu_short_zh": "L4 24G",
+    "vram_total_mb": 23034,
+    "vram_total_gb": 22.49,
+    "driver_version": "580.82.07",
+    "cloud_hourly_usd": 0.34,
+    "cpu_cores": 12,
+    "hardware_spec": "NVIDIA L4 (22.49GB VRAM) · 12 vCPU · Driver 580.82.07"
+  },
+  "weight_sizes_gb": {
+    "marlin_4b_bf16": 8.412,
+    "marlin_4b_q4_k_m": 2.741,
+    "marlin_4b_iq3_m": 2.197,
+    "qwen35_4b_bf16": 9.32
+  },
+  "download_sec": 30.27,
+  "llama_bench_runs": [
+    {
+      "label": "q4_km_pp512_tg128",
+      "rc": 0,
+      "elapsed_sec": 5.47,
+      "peak_vram_gb": 3.32,
+      "rows": [
+        {
+          "n_prompt": 512,
+          "n_gen": 0,
+          "n_depth": 0,
+          "type_k": "f16",
+          "type_v": "f16",
+          "avg_ts": 5239.71,
+          "stddev_ts": 55.36
+        },
+        {
+          "n_prompt": 0,
+          "n_gen": 128,
+          "n_depth": 0,
+          "type_k": "f16",
+          "type_v": "f16",
+          "avg_ts": 79.83,
+          "stddev_ts": 0.27
+        }
+      ]
+    },
+    {
+      "label": "q4_km_pp2048_tg128",
+      "rc": 0,
+      "elapsed_sec": 6.16,
+      "peak_vram_gb": 3.36,
+      "rows": [
+        {
+          "n_prompt": 2048,
+          "n_gen": 0,
+          "n_depth": 0,
+          "type_k": "f16",
+          "type_v": "f16",
+          "avg_ts": 5156.82,
+          "stddev_ts": 101.91
+        },
+        {
+          "n_prompt": 0,
+          "n_gen": 128,
+          "n_depth": 0,
+          "type_k": "f16",
+          "type_v": "f16",
+          "avg_ts": 79.64,
+          "stddev_ts": 0.24
+        }
+      ]
+    },
+    {
+      "label": "q4_km_8k_q8kv",
+      "rc": 0,
+      "elapsed_sec": 7.47,
+      "peak_vram_gb": 3.45,
+      "rows": [
+        {
+          "n_prompt": 512,
+          "n_gen": 0,
+          "n_depth": 8192,
+          "type_k": "q8_0",
+          "type_v": "q8_0",
+          "avg_ts": 4697.02,
+          "stddev_ts": 17.3
+        },
+        {
+          "n_prompt": 0,
+          "n_gen": 128,
+          "n_depth": 8192,
+          "type_k": "q8_0",
+          "type_v": "q8_0",
+          "avg_ts": 74.1,
+          "stddev_ts": 0.17
+        }
+      ]
+    },
+    {
+      "label": "q4_km_32k_q8kv",
+      "rc": 0,
+      "elapsed_sec": 15.14,
+      "peak_vram_gb": 3.85,
+      "rows": [
+        {
+          "n_prompt": 512,
+          "n_gen": 0,
+          "n_depth": 32768,
+          "type_k": "q8_0",
+          "type_v": "q8_0",
+          "avg_ts": 3313.16,
+          "stddev_ts": 23.95
+        },
+        {
+          "n_prompt": 0,
+          "n_gen": 128,
+          "n_depth": 32768,
+          "type_k": "q8_0",
+          "type_v": "q8_0",
+          "avg_ts": 62.15,
+          "stddev_ts": 0.21
+        }
+      ]
+    },
+    {
+      "label": "q4_km_65k_q8kv",
+      "rc": 0,
+      "elapsed_sec": 29.13,
+      "peak_vram_gb": 4.38,
+      "rows": [
+        {
+          "n_prompt": 512,
+          "n_gen": 0,
+          "n_depth": 65536,
+          "type_k": "q8_0",
+          "type_v": "q8_0",
+          "avg_ts": 2306.86,
+          "stddev_ts": 46.76
+        },
+        {
+          "n_prompt": 0,
+          "n_gen": 128,
+          "n_depth": 65536,
+          "type_k": "q8_0",
+          "type_v": "q8_0",
+          "avg_ts": 48.55,
+          "stddev_ts": 0.16
+        }
+      ]
+    },
+    {
+      "label": "q4_km_131k_q8kv",
+      "rc": 0,
+      "elapsed_sec": 72.0,
+      "peak_vram_gb": 5.64,
+      "rows": [
+        {
+          "n_prompt": 512,
+          "n_gen": 0,
+          "n_depth": 131072,
+          "type_k": "q8_0",
+          "type_v": "q8_0",
+          "avg_ts": 1381.49,
+          "stddev_ts": 7.41
+        },
+        {
+          "n_prompt": 0,
+          "n_gen": 128,
+          "n_depth": 131072,
+          "type_k": "q8_0",
+          "type_v": "q8_0",
+          "avg_ts": 30.92,
+          "stddev_ts": 0.14
+        }
+      ]
+    },
+    {
+      "label": "q4_km_32k_f16kv",
+      "rc": 0,
+      "elapsed_sec": 16.02,
+      "peak_vram_gb": 4.32,
+      "rows": [
+        {
+          "n_prompt": 512,
+          "n_gen": 0,
+          "n_depth": 32768,
+          "type_k": "f16",
+          "type_v": "f16",
+          "avg_ts": 3385.85,
+          "stddev_ts": 51.08
+        },
+        {
+          "n_prompt": 0,
+          "n_gen": 128,
+          "n_depth": 32768,
+          "type_k": "f16",
+          "type_v": "f16",
+          "avg_ts": 57.65,
+          "stddev_ts": 0.12
+        }
+      ]
+    },
+    {
+      "label": "iq3_m_pp512_tg128",
+      "rc": 0,
+      "elapsed_sec": 4.85,
+      "peak_vram_gb": 2.81,
+      "rows": [
+        {
+          "n_prompt": 512,
+          "n_gen": 0,
+          "n_depth": 0,
+          "type_k": "f16",
+          "type_v": "f16",
+          "avg_ts": 4914.33,
+          "stddev_ts": 14.21
+        },
+        {
+          "n_prompt": 0,
+          "n_gen": 128,
+          "n_depth": 0,
+          "type_k": "f16",
+          "type_v": "f16",
+          "avg_ts": 88.36,
+          "stddev_ts": 1.76
+        }
+      ]
+    }
+  ],
+  "llama_server_runs": [
+    {
+      "label": "marlin4b_q4km_k1",
+      "ready": true,
+      "cold_sec": 2.53,
+      "peak_vram_gb": 3.2,
+      "passed": 11,
+      "total": 12,
+      "mean_wall_sec": 2.68,
+      "mean_comp_tokens": 195.9,
+      "mean_think_tokens_est": 157.7,
+      "mean_vis_tokens_est": 38.2,
+      "items": [
+        {
+          "id": "m1_modexp",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 3.83,
+          "comp_tokens": 283,
+          "think_chars": 556,
+          "vis_chars": 1,
+          "tps": 76.21,
+          "detail": "got=8 exp=8"
+        },
+        {
+          "id": "m2_divisors",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 3.01,
+          "comp_tokens": 222,
+          "think_chars": 357,
+          "vis_chars": 2,
+          "tps": 76.44,
+          "detail": "got=24 exp=24"
+        },
+        {
+          "id": "m3_comb",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 3.07,
+          "comp_tokens": 226,
+          "think_chars": 428,
+          "vis_chars": 3,
+          "tps": 76.34,
+          "detail": "got=128 exp=128"
+        },
+        {
+          "id": "m4_arith",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 2.16,
+          "comp_tokens": 157,
+          "think_chars": 247,
+          "vis_chars": 3,
+          "tps": 76.64,
+          "detail": "got=980 exp=980"
+        },
+        {
+          "id": "c1_intervals",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 2.28,
+          "comp_tokens": 166,
+          "think_chars": 306,
+          "vis_chars": 381,
+          "tps": 76.32,
+          "detail": "PASS"
+        },
+        {
+          "id": "c2_parens",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 3.36,
+          "comp_tokens": 248,
+          "think_chars": 526,
+          "vis_chars": 392,
+          "tps": 76.21,
+          "detail": "PASS"
+        },
+        {
+          "id": "c3_uniqsub",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 3.07,
+          "comp_tokens": 225,
+          "think_chars": 367,
+          "vis_chars": 345,
+          "tps": 76.09,
+          "detail": "PASS"
+        },
+        {
+          "id": "c4_rpn",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 3.82,
+          "comp_tokens": 282,
+          "think_chars": 532,
+          "vis_chars": 565,
+          "tps": 76.0,
+          "detail": "PASS"
+        },
+        {
+          "id": "l1_batball",
+          "cat": "logic",
+          "ok": true,
+          "wall_sec": 2.31,
+          "comp_tokens": 168,
+          "think_chars": 398,
+          "vis_chars": 1,
+          "tps": 76.18,
+          "detail": "got=5 exp=5"
+        },
+        {
+          "id": "l2_widgets",
+          "cat": "logic",
+          "ok": true,
+          "wall_sec": 1.69,
+          "comp_tokens": 121,
+          "think_chars": 410,
+          "vis_chars": 1,
+          "tps": 76.17,
+          "detail": "got=5 exp=5"
+        },
+        {
+          "id": "l3_json",
+          "cat": "ifeval",
+          "ok": true,
+          "wall_sec": 1.35,
+          "comp_tokens": 94,
+          "think_chars": 224,
+          "vis_chars": 49,
+          "tps": 75.81,
+          "detail": "got={\"model\": \"marlin\", \"bits\": 4, \"fits_24gb\": true}"
+        },
+        {
+          "id": "l4_no_e",
+          "cat": "ifeval",
+          "ok": false,
+          "wall_sec": 2.19,
+          "comp_tokens": 159,
+          "think_chars": 423,
+          "vis_chars": 0,
+          "tps": 76.23,
+          "detail": "words=0 has_e=False txt="
+        }
+      ]
+    },
+    {
+      "label": "marlin4b_q4km_ngram",
+      "ready": true,
+      "cold_sec": 2.51,
+      "peak_vram_gb": 3.29,
+      "passed": 11,
+      "total": 12,
+      "mean_wall_sec": 2.7,
+      "mean_comp_tokens": 195.9,
+      "mean_think_tokens_est": 157.7,
+      "mean_vis_tokens_est": 38.2,
+      "items": [
+        {
+          "id": "m1_modexp",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 3.93,
+          "comp_tokens": 283,
+          "think_chars": 556,
+          "vis_chars": 1,
+          "tps": 74.18,
+          "detail": "got=8 exp=8"
+        },
+        {
+          "id": "m2_divisors",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 3.03,
+          "comp_tokens": 222,
+          "think_chars": 357,
+          "vis_chars": 2,
+          "tps": 75.87,
+          "detail": "got=24 exp=24"
+        },
+        {
+          "id": "m3_comb",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 3.05,
+          "comp_tokens": 226,
+          "think_chars": 428,
+          "vis_chars": 3,
+          "tps": 76.94,
+          "detail": "got=128 exp=128"
+        },
+        {
+          "id": "m4_arith",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 2.16,
+          "comp_tokens": 157,
+          "think_chars": 247,
+          "vis_chars": 3,
+          "tps": 76.46,
+          "detail": "got=980 exp=980"
+        },
+        {
+          "id": "c1_intervals",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 2.29,
+          "comp_tokens": 166,
+          "think_chars": 306,
+          "vis_chars": 381,
+          "tps": 75.95,
+          "detail": "PASS"
+        },
+        {
+          "id": "c2_parens",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 3.41,
+          "comp_tokens": 248,
+          "think_chars": 526,
+          "vis_chars": 392,
+          "tps": 75.07,
+          "detail": "PASS"
+        },
+        {
+          "id": "c3_uniqsub",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 3.07,
+          "comp_tokens": 225,
+          "think_chars": 367,
+          "vis_chars": 345,
+          "tps": 76.02,
+          "detail": "PASS"
+        },
+        {
+          "id": "c4_rpn",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 3.82,
+          "comp_tokens": 282,
+          "think_chars": 532,
+          "vis_chars": 565,
+          "tps": 76.04,
+          "detail": "PASS"
+        },
+        {
+          "id": "l1_batball",
+          "cat": "logic",
+          "ok": true,
+          "wall_sec": 2.32,
+          "comp_tokens": 168,
+          "think_chars": 398,
+          "vis_chars": 1,
+          "tps": 75.95,
+          "detail": "got=5 exp=5"
+        },
+        {
+          "id": "l2_widgets",
+          "cat": "logic",
+          "ok": true,
+          "wall_sec": 1.7,
+          "comp_tokens": 121,
+          "think_chars": 410,
+          "vis_chars": 1,
+          "tps": 76.11,
+          "detail": "got=5 exp=5"
+        },
+        {
+          "id": "l3_json",
+          "cat": "ifeval",
+          "ok": true,
+          "wall_sec": 1.38,
+          "comp_tokens": 94,
+          "think_chars": 224,
+          "vis_chars": 49,
+          "tps": 73.91,
+          "detail": "got={\"model\": \"marlin\", \"bits\": 4, \"fits_24gb\": true}"
+        },
+        {
+          "id": "l4_no_e",
+          "cat": "ifeval",
+          "ok": false,
+          "wall_sec": 2.2,
+          "comp_tokens": 159,
+          "think_chars": 423,
+          "vis_chars": 0,
+          "tps": 75.92,
+          "detail": "words=0 has_e=False txt="
+        }
+      ]
+    },
+    {
+      "label": "marlin4b_iq3m_k1",
+      "ready": true,
+      "cold_sec": 2.0,
+      "peak_vram_gb": 2.7,
+      "passed": 6,
+      "total": 12,
+      "mean_wall_sec": 2.28,
+      "mean_comp_tokens": 191.8,
+      "mean_think_tokens_est": 161.5,
+      "mean_vis_tokens_est": 30.2,
+      "items": [
+        {
+          "id": "m1_modexp",
+          "cat": "math",
+          "ok": false,
+          "wall_sec": 2.75,
+          "comp_tokens": 232,
+          "think_chars": 363,
+          "vis_chars": 1,
+          "tps": 88.12,
+          "detail": "got=7 exp=8"
+        },
+        {
+          "id": "m2_divisors",
+          "cat": "math",
+          "ok": false,
+          "wall_sec": 1.49,
+          "comp_tokens": 123,
+          "think_chars": 296,
+          "vis_chars": 2,
+          "tps": 88.8,
+          "detail": "got=12 exp=24"
+        },
+        {
+          "id": "m3_comb",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 1.47,
+          "comp_tokens": 121,
+          "think_chars": 237,
+          "vis_chars": 3,
+          "tps": 88.61,
+          "detail": "got=128 exp=128"
+        },
+        {
+          "id": "m4_arith",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 1.43,
+          "comp_tokens": 117,
+          "think_chars": 190,
+          "vis_chars": 3,
+          "tps": 88.48,
+          "detail": "got=980 exp=980"
+        },
+        {
+          "id": "c1_intervals",
+          "cat": "code",
+          "ok": false,
+          "wall_sec": 1.76,
+          "comp_tokens": 147,
+          "think_chars": 126,
+          "vis_chars": 403,
+          "tps": 88.76,
+          "detail": "ine 19, in <module>\n    assert merge_intervals([[1,4],[4,5]]) == [[1,5]]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        },
+        {
+          "id": "c2_parens",
+          "cat": "code",
+          "ok": false,
+          "wall_sec": 2.36,
+          "comp_tokens": 200,
+          "think_chars": 371,
+          "vis_chars": 339,
+          "tps": 88.62,
+          "detail": "pk1itxi2x.py\", line 13, in <module>\n    assert is_valid_parens('()[]{}') is True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        },
+        {
+          "id": "c3_uniqsub",
+          "cat": "code",
+          "ok": false,
+          "wall_sec": 2.1,
+          "comp_tokens": 177,
+          "think_chars": 623,
+          "vis_chars": 0,
+          "tps": 88.77,
+          "detail": "in <module>\n    assert longest_unique_len('abcabcbb') == 3\n           ^^^^^^^^^^^^^^^^^^\nNameError: name 'longest_unique"
+        },
+        {
+          "id": "c4_rpn",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 3.08,
+          "comp_tokens": 262,
+          "think_chars": 463,
+          "vis_chars": 555,
+          "tps": 88.25,
+          "detail": "PASS"
+        },
+        {
+          "id": "l1_batball",
+          "cat": "logic",
+          "ok": true,
+          "wall_sec": 1.81,
+          "comp_tokens": 151,
+          "think_chars": 280,
+          "vis_chars": 1,
+          "tps": 88.84,
+          "detail": "got=5 exp=5"
+        },
+        {
+          "id": "l2_widgets",
+          "cat": "logic",
+          "ok": true,
+          "wall_sec": 1.29,
+          "comp_tokens": 105,
+          "think_chars": 346,
+          "vis_chars": 1,
+          "tps": 89.02,
+          "detail": "got=5 exp=5"
+        },
+        {
+          "id": "l3_json",
+          "cat": "ifeval",
+          "ok": true,
+          "wall_sec": 1.75,
+          "comp_tokens": 146,
+          "think_chars": 391,
+          "vis_chars": 49,
+          "tps": 88.61,
+          "detail": "got={\"model\": \"marlin\", \"bits\": 4, \"fits_24gb\": true}"
+        },
+        {
+          "id": "l4_no_e",
+          "cat": "ifeval",
+          "ok": false,
+          "wall_sec": 6.02,
+          "comp_tokens": 520,
+          "think_chars": 1292,
+          "vis_chars": 21,
+          "tps": 87.88,
+          "detail": "words=4 has_e=False txt=Quick chip runs fast."
+        }
+      ]
+    }
+  ],
+  "hf_bf16_runs": [
+    {
+      "label": "marlin4b_bf16_k1",
+      "model_id": "SimeronAI/Marlin-4B",
+      "use_k8": false,
+      "k8_soft_steps": 0,
+      "enable_thinking": null,
+      "load_sec": 76.7,
+      "peak_vram_gb": 8.69,
+      "passed": 11,
+      "total": 12,
+      "mean_wall_sec": 19.04,
+      "mean_comp_tokens": 211.8,
+      "mean_think_tokens": 166.8,
+      "mean_vis_tokens": 45.0,
+      "mean_tps": 11.13,
+      "items": [
+        {
+          "id": "m1_modexp",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 85.68,
+          "comp_tokens": 281,
+          "think_tokens": 275,
+          "vis_tokens": 6,
+          "tps": 3.28,
+          "detail": "got=8 exp=8"
+        },
+        {
+          "id": "m2_divisors",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 14.25,
+          "comp_tokens": 224,
+          "think_tokens": 217,
+          "vis_tokens": 7,
+          "tps": 15.72,
+          "detail": "got=24 exp=24"
+        },
+        {
+          "id": "m3_comb",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 18.24,
+          "comp_tokens": 288,
+          "think_tokens": 280,
+          "vis_tokens": 8,
+          "tps": 15.79,
+          "detail": "got=128 exp=128"
+        },
+        {
+          "id": "m4_arith",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 10.04,
+          "comp_tokens": 159,
+          "think_tokens": 151,
+          "vis_tokens": 8,
+          "tps": 15.84,
+          "detail": "got=980 exp=980"
+        },
+        {
+          "id": "c1_intervals",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 9.03,
+          "comp_tokens": 143,
+          "think_tokens": 31,
+          "vis_tokens": 112,
+          "tps": 15.84,
+          "detail": "PASS"
+        },
+        {
+          "id": "c2_parens",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 19.41,
+          "comp_tokens": 309,
+          "think_tokens": 205,
+          "vis_tokens": 104,
+          "tps": 15.92,
+          "detail": "PASS"
+        },
+        {
+          "id": "c3_uniqsub",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 14.91,
+          "comp_tokens": 235,
+          "think_tokens": 129,
+          "vis_tokens": 106,
+          "tps": 15.76,
+          "detail": "PASS"
+        },
+        {
+          "id": "c4_rpn",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 19.83,
+          "comp_tokens": 314,
+          "think_tokens": 175,
+          "vis_tokens": 139,
+          "tps": 15.83,
+          "detail": "PASS"
+        },
+        {
+          "id": "l1_batball",
+          "cat": "logic",
+          "ok": true,
+          "wall_sec": 11.89,
+          "comp_tokens": 189,
+          "think_tokens": 183,
+          "vis_tokens": 6,
+          "tps": 15.9,
+          "detail": "got=5 exp=5"
+        },
+        {
+          "id": "l2_widgets",
+          "cat": "logic",
+          "ok": true,
+          "wall_sec": 8.15,
+          "comp_tokens": 129,
+          "think_tokens": 123,
+          "vis_tokens": 6,
+          "tps": 15.83,
+          "detail": "got=5 exp=5"
+        },
+        {
+          "id": "l3_json",
+          "cat": "ifeval",
+          "ok": true,
+          "wall_sec": 5.6,
+          "comp_tokens": 89,
+          "think_tokens": 62,
+          "vis_tokens": 27,
+          "tps": 15.89,
+          "detail": "got={\"model\": \"marlin\", \"bits\": 4, \"fits_24gb\": true}"
+        },
+        {
+          "id": "l4_no_e",
+          "cat": "ifeval",
+          "ok": false,
+          "wall_sec": 11.46,
+          "comp_tokens": 182,
+          "think_tokens": 171,
+          "vis_tokens": 11,
+          "tps": 15.88,
+          "detail": "words=5 has_e=False txt=Quick graphics card runs fast."
+        }
+      ]
+    },
+    {
+      "label": "marlin4b_bf16_k8",
+      "model_id": "SimeronAI/Marlin-4B",
+      "use_k8": true,
+      "k8_soft_steps": 0,
+      "enable_thinking": null,
+      "load_sec": 5.74,
+      "peak_vram_gb": 8.58,
+      "passed": 11,
+      "total": 12,
+      "mean_wall_sec": 13.21,
+      "mean_comp_tokens": 209.8,
+      "mean_think_tokens": 166.8,
+      "mean_vis_tokens": 43.0,
+      "mean_tps": 15.89,
+      "items": [
+        {
+          "id": "m1_modexp",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 17.47,
+          "comp_tokens": 279,
+          "think_tokens": 275,
+          "vis_tokens": 4,
+          "tps": 15.97,
+          "detail": "got=8 exp=8"
+        },
+        {
+          "id": "m2_divisors",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 13.9,
+          "comp_tokens": 222,
+          "think_tokens": 217,
+          "vis_tokens": 5,
+          "tps": 15.97,
+          "detail": "got=24 exp=24"
+        },
+        {
+          "id": "m3_comb",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 17.98,
+          "comp_tokens": 286,
+          "think_tokens": 280,
+          "vis_tokens": 6,
+          "tps": 15.91,
+          "detail": "got=128 exp=128"
+        },
+        {
+          "id": "m4_arith",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 9.92,
+          "comp_tokens": 157,
+          "think_tokens": 151,
+          "vis_tokens": 6,
+          "tps": 15.83,
+          "detail": "got=980 exp=980"
+        },
+        {
+          "id": "c1_intervals",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 8.97,
+          "comp_tokens": 141,
+          "think_tokens": 31,
+          "vis_tokens": 110,
+          "tps": 15.72,
+          "detail": "PASS"
+        },
+        {
+          "id": "c2_parens",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 19.59,
+          "comp_tokens": 307,
+          "think_tokens": 205,
+          "vis_tokens": 102,
+          "tps": 15.67,
+          "detail": "PASS"
+        },
+        {
+          "id": "c3_uniqsub",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 14.57,
+          "comp_tokens": 233,
+          "think_tokens": 129,
+          "vis_tokens": 104,
+          "tps": 15.99,
+          "detail": "PASS"
+        },
+        {
+          "id": "c4_rpn",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 19.49,
+          "comp_tokens": 312,
+          "think_tokens": 175,
+          "vis_tokens": 137,
+          "tps": 16.01,
+          "detail": "PASS"
+        },
+        {
+          "id": "l1_batball",
+          "cat": "logic",
+          "ok": true,
+          "wall_sec": 11.79,
+          "comp_tokens": 187,
+          "think_tokens": 183,
+          "vis_tokens": 4,
+          "tps": 15.86,
+          "detail": "got=5 exp=5"
+        },
+        {
+          "id": "l2_widgets",
+          "cat": "logic",
+          "ok": true,
+          "wall_sec": 8.03,
+          "comp_tokens": 127,
+          "think_tokens": 123,
+          "vis_tokens": 4,
+          "tps": 15.82,
+          "detail": "got=5 exp=5"
+        },
+        {
+          "id": "l3_json",
+          "cat": "ifeval",
+          "ok": true,
+          "wall_sec": 5.49,
+          "comp_tokens": 87,
+          "think_tokens": 62,
+          "vis_tokens": 25,
+          "tps": 15.85,
+          "detail": "got={\"model\": \"marlin\", \"bits\": 4, \"fits_24gb\": true}"
+        },
+        {
+          "id": "l4_no_e",
+          "cat": "ifeval",
+          "ok": false,
+          "wall_sec": 11.27,
+          "comp_tokens": 180,
+          "think_tokens": 171,
+          "vis_tokens": 9,
+          "tps": 15.97,
+          "detail": "words=5 has_e=False txt=Quick graphics card runs fast."
+        }
+      ]
+    },
+    {
+      "label": "qwen35_4b_bf16_nothink",
+      "model_id": "Qwen/Qwen3.5-4B",
+      "use_k8": false,
+      "k8_soft_steps": 0,
+      "enable_thinking": false,
+      "load_sec": 37.01,
+      "peak_vram_gb": 8.51,
+      "passed": 11,
+      "total": 12,
+      "mean_wall_sec": 16.66,
+      "mean_comp_tokens": 266.8,
+      "mean_think_tokens": 0.0,
+      "mean_vis_tokens": 266.8,
+      "mean_tps": 16.02,
+      "items": [
+        {
+          "id": "m1_modexp",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 45.3,
+          "comp_tokens": 720,
+          "think_tokens": 0,
+          "vis_tokens": 720,
+          "tps": 15.89,
+          "detail": "got=8 exp=8"
+        },
+        {
+          "id": "m2_divisors",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 25.71,
+          "comp_tokens": 412,
+          "think_tokens": 0,
+          "vis_tokens": 412,
+          "tps": 16.02,
+          "detail": "got=24 exp=24"
+        },
+        {
+          "id": "m3_comb",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 53.84,
+          "comp_tokens": 870,
+          "think_tokens": 0,
+          "vis_tokens": 870,
+          "tps": 16.16,
+          "detail": "got=128 exp=128"
+        },
+        {
+          "id": "m4_arith",
+          "cat": "math",
+          "ok": true,
+          "wall_sec": 2.26,
+          "comp_tokens": 36,
+          "think_tokens": 0,
+          "vis_tokens": 36,
+          "tps": 15.93,
+          "detail": "got=980 exp=980"
+        },
+        {
+          "id": "c1_intervals",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 9.73,
+          "comp_tokens": 155,
+          "think_tokens": 0,
+          "vis_tokens": 155,
+          "tps": 15.93,
+          "detail": "PASS"
+        },
+        {
+          "id": "c2_parens",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 8.05,
+          "comp_tokens": 129,
+          "think_tokens": 0,
+          "vis_tokens": 129,
+          "tps": 16.02,
+          "detail": "PASS"
+        },
+        {
+          "id": "c3_uniqsub",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 6.73,
+          "comp_tokens": 108,
+          "think_tokens": 0,
+          "vis_tokens": 108,
+          "tps": 16.05,
+          "detail": "PASS"
+        },
+        {
+          "id": "c4_rpn",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 9.08,
+          "comp_tokens": 144,
+          "think_tokens": 0,
+          "vis_tokens": 144,
+          "tps": 15.86,
+          "detail": "PASS"
+        },
+        {
+          "id": "l1_batball",
+          "cat": "logic",
+          "ok": true,
+          "wall_sec": 11.3,
+          "comp_tokens": 179,
+          "think_tokens": 0,
+          "vis_tokens": 179,
+          "tps": 15.84,
+          "detail": "got=5 exp=5"
+        },
+        {
+          "id": "l2_widgets",
+          "cat": "logic",
+          "ok": true,
+          "wall_sec": 25.72,
+          "comp_tokens": 415,
+          "think_tokens": 0,
+          "vis_tokens": 415,
+          "tps": 16.14,
+          "detail": "got=5 exp=5"
+        },
+        {
+          "id": "l3_json",
+          "cat": "ifeval",
+          "ok": true,
+          "wall_sec": 1.6,
+          "comp_tokens": 25,
+          "think_tokens": 0,
+          "vis_tokens": 25,
+          "tps": 15.62,
+          "detail": "got={\"model\": \"marlin\", \"bits\": 4, \"fits_24gb\": true}"
+        },
+        {
+          "id": "l4_no_e",
+          "cat": "ifeval",
+          "ok": false,
+          "wall_sec": 0.55,
+          "comp_tokens": 8,
+          "think_tokens": 0,
+          "vis_tokens": 8,
+          "tps": 14.55,
+          "detail": "words=4 has_e=False txt=Quick chip runs fast."
+        }
+      ]
+    },
+    {
+      "label": "qwen35_4b_bf16_think",
+      "model_id": "Qwen/Qwen3.5-4B",
+      "use_k8": false,
+      "k8_soft_steps": 0,
+      "enable_thinking": true,
+      "load_sec": 4.91,
+      "peak_vram_gb": 8.53,
+      "passed": 2,
+      "total": 12,
+      "mean_wall_sec": 87.61,
+      "mean_comp_tokens": 1429.1,
+      "mean_think_tokens": 133.8,
+      "mean_vis_tokens": 1295.2,
+      "mean_tps": 16.31,
+      "items": [
+        {
+          "id": "m1_modexp",
+          "cat": "math",
+          "ok": false,
+          "wall_sec": 94.88,
+          "comp_tokens": 1536,
+          "think_tokens": 0,
+          "vis_tokens": 1536,
+          "tps": 16.19,
+          "detail": "got=* exp=8"
+        },
+        {
+          "id": "m2_divisors",
+          "cat": "math",
+          "ok": false,
+          "wall_sec": 94.01,
+          "comp_tokens": 1536,
+          "think_tokens": 0,
+          "vis_tokens": 1536,
+          "tps": 16.34,
+          "detail": "got=The user prompt says exp=24"
+        },
+        {
+          "id": "m3_comb",
+          "cat": "math",
+          "ok": false,
+          "wall_sec": 93.73,
+          "comp_tokens": 1536,
+          "think_tokens": 0,
+          "vis_tokens": 1536,
+          "tps": 16.39,
+          "detail": "got=Calculation: exp=128"
+        },
+        {
+          "id": "m4_arith",
+          "cat": "math",
+          "ok": false,
+          "wall_sec": 94.32,
+          "comp_tokens": 1536,
+          "think_tokens": 0,
+          "vis_tokens": 1536,
+          "tps": 16.28,
+          "detail": "got=17 exp=980"
+        },
+        {
+          "id": "c1_intervals",
+          "cat": "code",
+          "ok": false,
+          "wall_sec": 94.12,
+          "comp_tokens": 1536,
+          "think_tokens": 0,
+          "vis_tokens": 1536,
+          "tps": 16.32,
+          "detail": "File \"/tmp/tmpy_25fcvv.py\", line 1\n    def merge_intervals(intervals):\nIndentationError: unexpected indent"
+        },
+        {
+          "id": "c2_parens",
+          "cat": "code",
+          "ok": false,
+          "wall_sec": 93.68,
+          "comp_tokens": 1536,
+          "think_tokens": 0,
+          "vis_tokens": 1536,
+          "tps": 16.4,
+          "detail": "File \"/tmp/tmplky01fu_.py\", line 1\n    def is_valid_parens(s: str) -> bool:\nIndentationError: unexpected indent"
+        },
+        {
+          "id": "c3_uniqsub",
+          "cat": "code",
+          "ok": false,
+          "wall_sec": 93.88,
+          "comp_tokens": 1536,
+          "think_tokens": 0,
+          "vis_tokens": 1536,
+          "tps": 16.36,
+          "detail": "File \"/tmp/tmpa0gvrpgv.py\", line 1\n    def longest_unique_len(s: str) -> int:\nIndentationError: unexpected indent"
+        },
+        {
+          "id": "c4_rpn",
+          "cat": "code",
+          "ok": true,
+          "wall_sec": 82.48,
+          "comp_tokens": 1344,
+          "think_tokens": 1189,
+          "vis_tokens": 155,
+          "tps": 16.29,
+          "detail": "PASS"
+        },
+        {
+          "id": "l1_batball",
+          "cat": "logic",
+          "ok": false,
+          "wall_sec": 94.9,
+          "comp_tokens": 1536,
+          "think_tokens": 0,
+          "vis_tokens": 1536,
+          "tps": 16.19,
+          "detail": "got=* exp=5"
+        },
+        {
+          "id": "l2_widgets",
+          "cat": "logic",
+          "ok": false,
+          "wall_sec": 93.99,
+          "comp_tokens": 1536,
+          "think_tokens": 0,
+          "vis_tokens": 1536,
+          "tps": 16.34,
+          "detail": "got=Let's refine exp=5"
+        },
+        {
+          "id": "l3_json",
+          "cat": "ifeval",
+          "ok": true,
+          "wall_sec": 27.36,
+          "comp_tokens": 445,
+          "think_tokens": 417,
+          "vis_tokens": 28,
+          "tps": 16.26,
+          "detail": "got={\"model\": \"marlin\", \"bits\": 4, \"fits_24gb\": true}"
+        },
+        {
+          "id": "l4_no_e",
+          "cat": "ifeval",
+          "ok": false,
+          "wall_sec": 93.98,
+          "comp_tokens": 1536,
+          "think_tokens": 0,
+          "vis_tokens": 1536,
+          "tps": 16.34,
+          "detail": "words=533 has_e=True txt=Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Task"
+        }
+      ]
+    }
+  ],
+  "cost_ledger": {
+    "gpu_hourly_usd": 0.34,
+    "marlin_q4_est_usd_per_1k_req_batch5x": 0.0506,
+    "gpt4o_mini_060_per_1m_out_at_qwen_think_toks_per_1k_req": 0.8575,
+    "gpt4o_mini_060_per_1m_out_at_marlin_toks_per_1k_req": 0.1175,
+    "claude_sonnet_15_per_1m_out_at_qwen_think_toks_per_1k_req": 21.44,
+    "token_ratio_qwen_think_vs_marlin": 7.3,
+    "caveat": "Published Marlin-4B 6-exam table compares B=512 silent-loop Marlin against enable_thinking=False baselines, and stock llama.cpp/Ollama/LM Studio run drop-in k=1 (not k=8 soft top-k)."
+  }
+}
