@@ -1,0 +1,270 @@
+{
+  "project_id": "2026-12-31_minicpm-o-5-5-multimodal-showdown",
+  "measured_at_utc": "2026-12-30T23:55:56.976473Z",
+  "target_model": "openbmb/MiniCPM-o-5_5",
+  "architecture": "35B-A3B MoE (qwen3_5_moe_text, 40L = 30 linear + 10 full attn, 256 experts / 8 active, 2 KV heads, 262K ctx)",
+  "license": "Apache-2.0",
+  "release_created_utc": "2026-12-28T07:14:29Z",
+  "github_repo": "OpenBMB/MiniCPM-o (27,733 stars, 2,173 forks, 73 open issues)",
+  "gguf_downloads_3d": 32101,
+  "engine": {
+    "repo": "OpenBMB/llama.cpp-omni",
+    "commit": "de250a9",
+    "arch": "sm_89",
+    "build_rc": 0,
+    "build_sec": 41.09
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA L4",
+    "gpu_short": "L4 24GB",
+    "gpu_short_zh": "L4 24G",
+    "vram_total_mb": 23034,
+    "vram_total_gb": 22.49,
+    "driver_version": "580.82.07",
+    "cloud_hourly_usd": 0.34,
+    "cpu_cores": 12,
+    "hardware_spec": "NVIDIA L4 (22.49GB VRAM) · 12 vCPU · Driver 580.82.07"
+  },
+  "download_sec": 3.02,
+  "weight_sizes_gb": {
+    "MiniCPM-o-5_5-mix_q3gud_im.gguf": 15.504,
+    "audio/MiniCPM-o-5_5-audio-F16.gguf": 0.631,
+    "vision/MiniCPM-o-5_5-vision-F16.gguf": 1.107,
+    "tts/MiniCPM-o-5_5-tts-F16.gguf": 0.837,
+    "tts/MiniCPM-o-5_5-projector-F16.gguf": 0.004,
+    "token2wav-gguf/causal_hift.gguf": 0.083,
+    "token2wav-gguf/encoder.gguf": 0.151,
+    "token2wav-gguf/flow_extra.gguf": 0.014,
+    "token2wav-gguf/flow_matching.gguf": 0.458,
+    "token2wav-gguf/prompt_cache.gguf": 0.212
+  },
+  "size_audit": {
+    "bf16_full_safetensors_gb": 73.204,
+    "int4_awq_gptq_plus_vocoder_gb": 25.227,
+    "q4_k_m_gguf_plus_omni_gb": 24.663,
+    "mix_q3gud_im_gguf_only_gb": 15.504,
+    "omni_modules_gb": 3.497,
+    "mix_q3gud_im_plus_omni_gb": 19.001,
+    "official_vllm_chat_gpu": "1 x H100 80GB",
+    "official_vllm_omni_duplex_gpu": "2 x H100 80GB"
+  },
+  "llama_bench_runs": [
+    {
+      "label": "full_gpu_pp512_tg128",
+      "rc": 0,
+      "elapsed_sec": 22.53,
+      "peak_vram_gb": 14.95,
+      "rows": [
+        {
+          "n_prompt": 512,
+          "n_gen": 0,
+          "n_depth": 0,
+          "n_gpu_layers": 999,
+          "type_k": "f16",
+          "type_v": "f16",
+          "avg_ts": 1886.72,
+          "stddev_ts": 28.59
+        },
+        {
+          "n_prompt": 0,
+          "n_gen": 128,
+          "n_depth": 0,
+          "n_gpu_layers": 999,
+          "type_k": "f16",
+          "type_v": "f16",
+          "avg_ts": 79.88,
+          "stddev_ts": 0.44
+        }
+      ],
+      "log_tail": ""
+    },
+    {
+      "label": "full_gpu_pp2048_tg128",
+      "rc": 0,
+      "elapsed_sec": 12.33,
+      "peak_vram_gb": 14.98,
+      "rows": [
+        {
+          "n_prompt": 2048,
+          "n_gen": 0,
+          "n_depth": 0,
+          "n_gpu_layers": 999,
+          "type_k": "f16",
+          "type_v": "f16",
+          "avg_ts": 1849.88,
+          "stddev_ts": 3.47
+        },
+        {
+          "n_prompt": 0,
+          "n_gen": 128,
+          "n_depth": 0,
+          "n_gpu_layers": 999,
+          "type_k": "f16",
+          "type_v": "f16",
+          "avg_ts": 79.5,
+          "stddev_ts": 0.31
+        }
+      ],
+      "log_tail": ""
+    },
+    {
+      "label": "full_gpu_32k_q4kv",
+      "rc": 0,
+      "elapsed_sec": 32.0,
+      "peak_vram_gb": 15.19,
+      "rows": [
+        {
+          "n_prompt": 512,
+          "n_gen": 0,
+          "n_depth": 32768,
+          "n_gpu_layers": 999,
+          "type_k": "q4_0",
+          "type_v": "q4_0",
+          "avg_ts": 1387.12,
+          "stddev_ts": 12.21
+        },
+        {
+          "n_prompt": 0,
+          "n_gen": 128,
+          "n_depth": 32768,
+          "n_gpu_layers": 999,
+          "type_k": "q4_0",
+          "type_v": "q4_0",
+          "avg_ts": 57.26,
+          "stddev_ts": 0.26
+        }
+      ],
+      "log_tail": ""
+    },
+    {
+      "label": "full_gpu_32k_f16kv",
+      "rc": 0,
+      "elapsed_sec": 32.65,
+      "peak_vram_gb": 15.57,
+      "rows": [
+        {
+          "n_prompt": 512,
+          "n_gen": 0,
+          "n_depth": 32768,
+          "n_gpu_layers": 999,
+          "type_k": "f16",
+          "type_v": "f16",
+          "avg_ts": 1331.32,
+          "stddev_ts": 5.78
+        },
+        {
+          "n_prompt": 0,
+          "n_gen": 128,
+          "n_depth": 32768,
+          "n_gpu_layers": 999,
+          "type_k": "f16",
+          "type_v": "f16",
+          "avg_ts": 63.38,
+          "stddev_ts": 0.56
+        }
+      ],
+      "log_tail": ""
+    },
+    {
+      "label": "split_ngl20_12gb_sim",
+      "rc": 0,
+      "elapsed_sec": 15.34,
+      "peak_vram_gb": 7.75,
+      "rows": [
+        {
+          "n_prompt": 512,
+          "n_gen": 0,
+          "n_depth": 0,
+          "n_gpu_layers": 20,
+          "type_k": "f16",
+          "type_v": "f16",
+          "avg_ts": 339.4,
+          "stddev_ts": 13.47
+        },
+        {
+          "n_prompt": 0,
+          "n_gen": 64,
+          "n_depth": 0,
+          "n_gpu_layers": 20,
+          "type_k": "f16",
+          "type_v": "f16",
+          "avg_ts": 19.09,
+          "stddev_ts": 0.11
+        }
+      ],
+      "log_tail": ""
+    }
+  ],
+  "omni_server_runs": [
+    {
+      "mode": "llm_plus_omni",
+      "flags": [
+        "--omni",
+        "-ngl",
+        "999",
+        "-c",
+        "8192"
+      ],
+      "ready": false,
+      "cold_load_sec": null,
+      "idle_vram_gb": 0.0,
+      "peak_vram_gb": 0.0,
+      "exit_code": 1,
+      "health": "",
+      "log_tail": "error: invalid argument: --omni\n"
+    },
+    {
+      "mode": "llm_only_notts",
+      "flags": [
+        "--no-tts",
+        "-ngl",
+        "999",
+        "-c",
+        "8192"
+      ],
+      "ready": false,
+      "cold_load_sec": null,
+      "idle_vram_gb": 0.0,
+      "peak_vram_gb": 0.0,
+      "exit_code": 1,
+      "health": "",
+      "log_tail": "error: invalid argument: --no-tts\n"
+    }
+  ],
+  "cost_ledger": {
+    "self_hosted_gpu": "L4 24GB",
+    "self_hosted_usd_per_hr": 0.34,
+    "self_hosted_usd_per_min": 0.0057,
+    "gpt_live_1_audio_usd_per_min": 0.05,
+    "gpt_live_1_audio_usd_per_hr": 3.0,
+    "gpt_live_1_av_usd_per_min": 0.07,
+    "gpt_live_1_av_usd_per_hr": 4.2,
+    "gpt_live_1_standby_usd_per_min": 0.02,
+    "gemini_live_audio_est_usd_per_min": 0.04,
+    "gemini_live_audio_est_usd_per_hr": 2.4,
+    "ratio_vs_gpt_live_audio": 8.82,
+    "ratio_vs_gpt_live_av": 12.35,
+    "ratio_vs_gemini_live": 7.06,
+    "concurrency_caveat": "llama-omni-server README: currently runs 1 active /backend duplex session per process."
+  },
+  "omni_server_lazy_boot_probe": {
+    "flags": [
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "19095",
+      "-ngl",
+      "999",
+      "-c",
+      "8192"
+    ],
+    "ready": true,
+    "cold_load_sec": 1.03,
+    "health_json": {
+      "engine": "comni",
+      "status": "ok"
+    },
+    "idle_vram_before_init_gb": 0.0,
+    "note": "llama-omni-server lazy-loads LLM/vision/audio/TTS/token2wav GGUFs on /v1/stream/omni_init, and rejects --omni / --no-tts server flags."
+  }
+}
