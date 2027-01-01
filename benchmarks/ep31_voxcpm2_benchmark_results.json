@@ -1,0 +1,470 @@
+{
+  "project_id": "2027-01-02_voxcpm-tts-vs-elevenlabs-benchmark",
+  "target_repo": "OpenBMB/VoxCPM",
+  "target_model": "openbmb/VoxCPM2",
+  "license": "Apache-2.0",
+  "timestamp_utc": "2027-01-01T10:40:34.313212+00:00",
+  "system": {
+    "gpu": "NVIDIA L4, 23034 MiB, 580.82.07",
+    "cpu": "12\nModel name:                              Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "voxcpm_version": "2.0.3"
+  },
+  "pytorch_standard": {
+    "load_sec": 38.51,
+    "idle_vram_gb": 5.963,
+    "sample_rate_hz": 48000,
+    "model_disk_mb": "4731",
+    "generate_signature": "(text: str, prompt_wav_path: str = None, prompt_text: str = None, reference_wav_path: str = None, cfg_value: float = 2.0, inference_timesteps: int = 10, min_len: int = 2, max_len: int = 4096, normalize: bool = False, denoise: bool = False, retry_badcase: bool = True, retry_badcase_max_times: int = 3, retry_badcase_ratio_threshold: float = 6.0, streaming: bool = False) -> Generator[numpy.ndarray, NoneType, NoneType]",
+    "en_std": {
+      "tag": "en_std",
+      "chars": 200,
+      "audio_sec": 12.16,
+      "wall_sec": 10.81,
+      "rtf": 0.889,
+      "x_realtime": 1.12,
+      "chars_per_sec": 18.5,
+      "ttfb_ms": null,
+      "cfg": 2.0,
+      "steps": 10,
+      "stream": false,
+      "torch_peak_vram_gb": 5.473,
+      "smi_peak_vram_gb": 6.037,
+      "mean_gpu_util_pct": 96.9,
+      "is_zh": false,
+      "ref_text": "VoxCPM2 is a tokenizer-free two billion parameter speech model generating forty-eight kilohertz studio audio directly from text, with voice design and controllable cloning under Apache two point zero.",
+      "wav_path": "/content/voxcpm2_bench/en_std.wav"
+    },
+    "en_std_stream": {
+      "tag": "en_std_stream",
+      "chars": 200,
+      "audio_sec": 12.16,
+      "wall_sec": 11.664,
+      "rtf": 0.9592,
+      "x_realtime": 1.04,
+      "chars_per_sec": 17.15,
+      "ttfb_ms": 114.5,
+      "cfg": 2.0,
+      "steps": 10,
+      "stream": true,
+      "torch_peak_vram_gb": 5.268,
+      "smi_peak_vram_gb": 6.184,
+      "mean_gpu_util_pct": 92.6,
+      "is_zh": false,
+      "ref_text": "VoxCPM2 is a tokenizer-free two billion parameter speech model generating forty-eight kilohertz studio audio directly from text, with voice design and controllable cloning under Apache two point zero.",
+      "wav_path": "/content/voxcpm2_bench/en_std_stream.wav"
+    },
+    "en_hard": {
+      "tag": "en_hard",
+      "chars": 178,
+      "audio_sec": 14.08,
+      "wall_sec": 12.563,
+      "rtf": 0.8923,
+      "x_realtime": 1.12,
+      "chars_per_sec": 14.17,
+      "ttfb_ms": null,
+      "cfg": 2.0,
+      "steps": 10,
+      "stream": false,
+      "torch_peak_vram_gb": 5.528,
+      "smi_peak_vram_gb": 6.564,
+      "mean_gpu_util_pct": 97.6,
+      "is_zh": false,
+      "ref_text": "Deploying CUDA 13.0 with PagedAttention, FP8 KV caches, and vLLM-Omni on an NVIDIA L4 achieves 93.4 tokens per second while cutting monthly cloud inference bills by 87.5 percent.",
+      "wav_path": "/content/voxcpm2_bench/en_hard.wav"
+    },
+    "zh_std": {
+      "tag": "zh_std",
+      "chars": 79,
+      "audio_sec": 17.28,
+      "wall_sec": 15.441,
+      "rtf": 0.8936,
+      "x_realtime": 1.12,
+      "chars_per_sec": 5.12,
+      "ttfb_ms": null,
+      "cfg": 2.0,
+      "steps": 10,
+      "stream": false,
+      "torch_peak_vram_gb": 5.62,
+      "smi_peak_vram_gb": 6.646,
+      "mean_gpu_util_pct": 97.4,
+      "is_zh": true,
+      "ref_text": "我们今天把开源的两B参数语音大模型VoxCPM2拉上云端L4显卡真机压测，实测48kHz高清直出、音色设计、零样本克隆与并发吞吐，算清每百万字符到底省多少钱！",
+      "wav_path": "/content/voxcpm2_bench/zh_std.wav"
+    },
+    "en_long_600c": {
+      "tag": "en_long_600c",
+      "chars": 635,
+      "audio_sec": 34.56,
+      "wall_sec": 31.112,
+      "rtf": 0.9002,
+      "x_realtime": 1.11,
+      "chars_per_sec": 20.41,
+      "ttfb_ms": null,
+      "cfg": 2.0,
+      "steps": 10,
+      "stream": false,
+      "torch_peak_vram_gb": 6.114,
+      "smi_peak_vram_gb": 7.658,
+      "mean_gpu_util_pct": 98.0,
+      "is_zh": false,
+      "ref_text": "Every month creators pay ninety-nine dollars or more for commercial text-to-speech APIs, hitting strict character caps right when a video series takes off. Open-weight speech models promised freedom, yet most sounded robotic, ran at twenty-four kilohertz, or broke on technical acronyms. VoxCPM2 replaces discrete audio tokens with a continuous diffusion autoregressive pipeline outputting forty-eight kilohertz stereo-ready sound across thirty languages. Today we put it through an honest cloud NVIDIA L4 benchmark to measure real-time factor, streaming first-chunk latency, peak VRAM, concurrency scaling, and transcription accuracy.",
+      "wav_path": "/content/voxcpm2_bench/en_long_600c.wav"
+    },
+    "cold_compile_load_sec_first_run": 138.62
+  },
+  "timesteps_sweep": [
+    {
+      "tag": "en_steps_5",
+      "chars": 200,
+      "audio_sec": 16.16,
+      "wall_sec": 13.282,
+      "rtf": 0.8219,
+      "x_realtime": 1.22,
+      "chars_per_sec": 15.06,
+      "ttfb_ms": null,
+      "cfg": 2.0,
+      "steps": 5,
+      "stream": false,
+      "torch_peak_vram_gb": 5.768,
+      "smi_peak_vram_gb": 6.643,
+      "mean_gpu_util_pct": 96.9,
+      "is_zh": false,
+      "ref_text": "VoxCPM2 is a tokenizer-free two billion parameter speech model generating forty-eight kilohertz studio audio directly from text, with voice design and controllable cloning under Apache two point zero.",
+      "wav_path": "/content/voxcpm2_bench/en_steps_5.wav"
+    },
+    {
+      "tag": "en_steps_10",
+      "chars": 200,
+      "audio_sec": 12.16,
+      "wall_sec": 10.915,
+      "rtf": 0.8976,
+      "x_realtime": 1.11,
+      "chars_per_sec": 18.32,
+      "ttfb_ms": null,
+      "cfg": 2.0,
+      "steps": 10,
+      "stream": false,
+      "torch_peak_vram_gb": 5.655,
+      "smi_peak_vram_gb": 6.598,
+      "mean_gpu_util_pct": 96.7,
+      "is_zh": false,
+      "ref_text": "VoxCPM2 is a tokenizer-free two billion parameter speech model generating forty-eight kilohertz studio audio directly from text, with voice design and controllable cloning under Apache two point zero.",
+      "wav_path": "/content/voxcpm2_bench/en_steps_10.wav"
+    },
+    {
+      "tag": "en_steps_20",
+      "chars": 200,
+      "audio_sec": 12.64,
+      "wall_sec": 13.276,
+      "rtf": 1.0503,
+      "x_realtime": 0.95,
+      "chars_per_sec": 15.06,
+      "ttfb_ms": null,
+      "cfg": 2.0,
+      "steps": 20,
+      "stream": false,
+      "torch_peak_vram_gb": 5.668,
+      "smi_peak_vram_gb": 6.6,
+      "mean_gpu_util_pct": 97.3,
+      "is_zh": false,
+      "ref_text": "VoxCPM2 is a tokenizer-free two billion parameter speech model generating forty-eight kilohertz studio audio directly from text, with voice design and controllable cloning under Apache two point zero.",
+      "wav_path": "/content/voxcpm2_bench/en_steps_20.wav"
+    }
+  ],
+  "cfg_sweep": [
+    {
+      "tag": "en_cfg_1",
+      "chars": 200,
+      "audio_sec": 13.92,
+      "wall_sec": 12.478,
+      "rtf": 0.8964,
+      "x_realtime": 1.12,
+      "chars_per_sec": 16.03,
+      "ttfb_ms": null,
+      "cfg": 1.0,
+      "steps": 10,
+      "stream": false,
+      "torch_peak_vram_gb": 5.706,
+      "smi_peak_vram_gb": 6.771,
+      "mean_gpu_util_pct": 97.1,
+      "is_zh": false,
+      "ref_text": "VoxCPM2 is a tokenizer-free two billion parameter speech model generating forty-eight kilohertz studio audio directly from text, with voice design and controllable cloning under Apache two point zero.",
+      "wav_path": "/content/voxcpm2_bench/en_cfg_1.wav"
+    },
+    {
+      "tag": "en_cfg_2",
+      "chars": 200,
+      "audio_sec": 12.16,
+      "wall_sec": 10.871,
+      "rtf": 0.894,
+      "x_realtime": 1.12,
+      "chars_per_sec": 18.4,
+      "ttfb_ms": null,
+      "cfg": 2.0,
+      "steps": 10,
+      "stream": false,
+      "torch_peak_vram_gb": 5.654,
+      "smi_peak_vram_gb": 6.598,
+      "mean_gpu_util_pct": 96.8,
+      "is_zh": false,
+      "ref_text": "VoxCPM2 is a tokenizer-free two billion parameter speech model generating forty-eight kilohertz studio audio directly from text, with voice design and controllable cloning under Apache two point zero.",
+      "wav_path": "/content/voxcpm2_bench/en_cfg_2.wav"
+    },
+    {
+      "tag": "en_cfg_4",
+      "chars": 200,
+      "audio_sec": 14.4,
+      "wall_sec": 12.873,
+      "rtf": 0.894,
+      "x_realtime": 1.12,
+      "chars_per_sec": 15.54,
+      "ttfb_ms": null,
+      "cfg": 4.0,
+      "steps": 10,
+      "stream": false,
+      "torch_peak_vram_gb": 5.72,
+      "smi_peak_vram_gb": 6.785,
+      "mean_gpu_util_pct": 97.2,
+      "is_zh": false,
+      "ref_text": "VoxCPM2 is a tokenizer-free two billion parameter speech model generating forty-eight kilohertz studio audio directly from text, with voice design and controllable cloning under Apache two point zero.",
+      "wav_path": "/content/voxcpm2_bench/en_cfg_4.wav"
+    }
+  ],
+  "features": {
+    "voice_design_en": {
+      "tag": "vd_en",
+      "chars": 63,
+      "audio_sec": 4.8,
+      "wall_sec": 4.262,
+      "rtf": 0.8879,
+      "x_realtime": 1.13,
+      "chars_per_sec": 14.78,
+      "ttfb_ms": null,
+      "cfg": 2.0,
+      "steps": 10,
+      "stream": false,
+      "torch_peak_vram_gb": 5.262,
+      "smi_peak_vram_gb": 6.012,
+      "mean_gpu_util_pct": 94.5,
+      "is_zh": false,
+      "ref_text": "Today we benchmark open-weight audio models on real cloud GPUs.",
+      "wav_path": "/content/voxcpm2_bench/vd_en.wav"
+    },
+    "sichuan_dialect": {
+      "tag": "zh_sichuan",
+      "chars": 38,
+      "audio_sec": 9.12,
+      "wall_sec": 8.16,
+      "rtf": 0.8947,
+      "x_realtime": 1.12,
+      "chars_per_sec": 4.66,
+      "ttfb_ms": null,
+      "cfg": 2.0,
+      "steps": 10,
+      "stream": false,
+      "torch_peak_vram_gb": 5.385,
+      "smi_peak_vram_gb": 6.359,
+      "mean_gpu_util_pct": 97.7,
+      "is_zh": true,
+      "ref_text": "兄弟伙些看过来哦，这个开源语音模型真的巴适得板，不要钱还自带48K高清音质！",
+      "wav_path": "/content/voxcpm2_bench/zh_sichuan.wav"
+    },
+    "controllable_clone": {
+      "tag": "clone_ctrl",
+      "chars": 93,
+      "audio_sec": 5.44,
+      "wall_sec": 24.584,
+      "rtf": 4.5191,
+      "x_realtime": 0.22,
+      "chars_per_sec": 3.78,
+      "ttfb_ms": null,
+      "cfg": 2.0,
+      "steps": 10,
+      "stream": false,
+      "torch_peak_vram_gb": 5.495,
+      "smi_peak_vram_gb": 6.574,
+      "mean_gpu_util_pct": 19.6,
+      "is_zh": false,
+      "ref_text": "This is a cloned voice generated directly at forty-eight kilohertz with zero extra upsampler.",
+      "wav_path": "/content/voxcpm2_bench/clone_ctrl.wav"
+    },
+    "ultimate_clone": {
+      "tag": "clone_ult",
+      "chars": 99,
+      "audio_sec": 6.24,
+      "wall_sec": 5.62,
+      "rtf": 0.9006,
+      "x_realtime": 1.11,
+      "chars_per_sec": 17.62,
+      "ttfb_ms": null,
+      "cfg": 2.0,
+      "steps": 10,
+      "stream": false,
+      "torch_peak_vram_gb": 5.511,
+      "smi_peak_vram_gb": 6.854,
+      "mean_gpu_util_pct": 94.4,
+      "is_zh": false,
+      "ref_text": "Our real cloud benchmark proves zero-shot cloning keeps the exact microphone cadence and room tone.",
+      "wav_path": "/content/voxcpm2_bench/clone_ult.wav"
+    }
+  },
+  "nano_vllm": {
+    "install": {
+      "rc": 1,
+      "sec": 0.848,
+      "stderr": ": Ignored the following versions that require a different python version: 1.0.0 Requires-Python >=3.10,<3.13; 1.0.0rc4 Requires-Python >=3.10,<3.13; 1.0.1 Requires-Python >=3.10,<3.13; 2.0.0 Requires-Python >=3.10,<3.13; 2.0.0rc1 Requires-Python >=3.10,<3.13; 2.0.1 Requires-Python >=3.10,<3.13; 2.0.2 Requires-Python >=3.10,<3.13; 2.0.3 Requires-Python >=3.10,<3.13; 2.0.4 Requires-Python >=3.10,<3.13; 2.0.5 Requires-Python >=3.10,<3.13\nERROR: Could not find a version that satisfies the requirement nano-vllm-voxcpm (from versions: none)\nERROR: No matching distribution found for nano-vllm-voxcpm\n"
+    }
+  },
+  "quality_audit": {
+    "en_std": {
+      "stoi": 0.9965,
+      "pesq": 3.63,
+      "si_sdr": 24.56,
+      "wer_or_cer_pct": 30.0,
+      "asr_transcript": "VUG CPM2 is a tokenizer-free 2 billion parameter speech model generating 48 kHz studio audio directly from text, with voice design and controllable cloning under Apache 2.0."
+    },
+    "en_std_stream": {
+      "stoi": 0.9965,
+      "pesq": 3.629,
+      "si_sdr": 24.55,
+      "wer_or_cer_pct": 30.0,
+      "asr_transcript": "VUG CPM2 is a tokenizer-free 2 billion parameter speech model generating 48 kHz studio audio directly from text, with voice design and controllable cloning under Apache 2.0."
+    },
+    "en_hard": {
+      "stoi": 0.9895,
+      "pesq": 3.422,
+      "si_sdr": 21.73,
+      "wer_or_cer_pct": 12.5,
+      "asr_transcript": "Deploying CUDA, 13.0 with page detention, FP8KV caches, and VLLM Omni on an NVIDIA L4 achieves 93.4 tokens per second while cutting monthly cloud inference bills by 87.5%."
+    },
+    "zh_std": {
+      "stoi": 0.9955,
+      "pesq": 3.85,
+      "si_sdr": 25.38,
+      "wer_or_cer_pct": 1.35,
+      "asr_transcript": "我们今天把开源的两臂参数语音大模型Vox CP-M2 拉上云端L4显卡真机压测 实测48kHz高清直出 音色设计 零样本克隆与并发吞吐 算清每百万字符到底省多少钱"
+    },
+    "en_long_600c": {
+      "stoi": 0.992,
+      "pesq": 2.504,
+      "si_sdr": 25.05,
+      "wer_or_cer_pct": 13.83,
+      "asr_transcript": "Every month creators pay $99 or more for commercial text-to-speech APIs, hitting strict character caps right when a video series takes off. Open-weight speech models promised freedom, yet most sounded robotic, ran at 24 kHz, or broke on tec"
+    },
+    "vd_en": {
+      "stoi": 0.9974,
+      "pesq": 4.227,
+      "si_sdr": 31.1,
+      "wer_or_cer_pct": 0.0,
+      "asr_transcript": "Today we benchmark open-weight audio models on real cloud GPUs."
+    },
+    "zh_sichuan": {
+      "stoi": 0.9725,
+      "pesq": 2.463,
+      "si_sdr": 13.2,
+      "wer_or_cer_pct": 20.0,
+      "asr_transcript": "兄弟和鞋看过来哦,这个开源鱼音模型真的把死得半,不要钱还只带48K高清音质。"
+    },
+    "clone_ctrl": {
+      "stoi": 0.9976,
+      "pesq": 3.586,
+      "si_sdr": 24.79,
+      "wer_or_cer_pct": 20.0,
+      "asr_transcript": "This is a cloned voice generated directly at 48 kHz with zero extra upsampler."
+    },
+    "clone_ult": {
+      "stoi": 0.996,
+      "pesq": 4.021,
+      "si_sdr": 30.53,
+      "wer_or_cer_pct": 12.5,
+      "asr_transcript": "Our RealCloud benchmark proves zero-shot cloning keeps the exact microphone cadence and room tone."
+    },
+    "en_steps_5": {
+      "stoi": 0.9902,
+      "pesq": 3.458,
+      "si_sdr": 19.37,
+      "wer_or_cer_pct": 30.0,
+      "asr_transcript": "Vox CPM2 is a tokenizer-free 2 billion parameter speech model generating 48 kHz studio audio directly from text, with voice design and controllable cloning under Apache 2.0."
+    },
+    "en_steps_10": {
+      "stoi": 0.9965,
+      "pesq": 3.63,
+      "si_sdr": 24.56,
+      "wer_or_cer_pct": 30.0,
+      "asr_transcript": "VUG CPM2 is a tokenizer-free 2 billion parameter speech model generating 48 kHz studio audio directly from text, with voice design and controllable cloning under Apache 2.0."
+    },
+    "en_steps_20": {
+      "stoi": 0.9964,
+      "pesq": 3.652,
+      "si_sdr": 23.0,
+      "wer_or_cer_pct": 26.67,
+      "asr_transcript": "VACCPM2 is a tokenizer-free 2 billion parameter speech model generating 48 kHz studio audio directly from text, with voice design and controllable cloning under Apache 2.0."
+    },
+    "en_cfg_1": {
+      "stoi": 0.9926,
+      "pesq": 3.152,
+      "si_sdr": 18.43,
+      "wer_or_cer_pct": 30.0,
+      "asr_transcript": "VARX CPM2 is a tokenizer-free 2 billion parameter speech model generating 48 kHz studio audio directly from text, with voice design and controllable cloning under Apache 2.0."
+    },
+    "en_cfg_2": {
+      "stoi": 0.9965,
+      "pesq": 3.63,
+      "si_sdr": 24.56,
+      "wer_or_cer_pct": 30.0,
+      "asr_transcript": "VUG CPM2 is a tokenizer-free 2 billion parameter speech model generating 48 kHz studio audio directly from text, with voice design and controllable cloning under Apache 2.0."
+    },
+    "en_cfg_4": {
+      "stoi": 0.9973,
+      "pesq": 3.829,
+      "si_sdr": 25.44,
+      "wer_or_cer_pct": 30.0,
+      "asr_transcript": "Vux CPM2 is a tokenizer-free 2 billion parameter speech model generating 48 kHz studio audio directly from text, with voice design and controllable cloning under Apache 2.0."
+    }
+  },
+  "cost_ledger": {
+    "gpu_hourly_usd": 0.34,
+    "voxcpm2_pytorch_std_usd_per_1m_chars": 5.11,
+    "voxcpm2_pytorch_long_usd_per_1m_chars": 4.63,
+    "voxcpm2_nanovllm_best_usd_per_1m_chars": null,
+    "kokoro_82m_cuda_ep38_usd_per_1m_chars": 0.41,
+    "openai_tts_1_usd_per_1m_chars": 15.0,
+    "elevenlabs_scale_usd_per_1m_chars": 99.0,
+    "elevenlabs_creator_usd_per_1m_chars": 220.0,
+    "l4_always_on_24x7_monthly_usd": 248.2
+  },
+  "traps": [
+    {
+      "id": "seed_kwarg_mismatch",
+      "detail": "README/docs show seed=42, but PyPI VoxCPM._generate() throws TypeError: unexpected keyword argument 'seed' when not in signature.",
+      "signature": "(text: str, prompt_wav_path: str = None, prompt_text: str = None, reference_wav_path: str = None, cfg_value: float = 2.0, inference_timesteps: int = 10, min_len: int = 2, max_len: int = 4096, normalize: bool = False, denoise: bool = False, retry_badcase: bool = True, retry_badcase_max_times: int = 3, retry_badcase_ratio_threshold: float = 6.0, streaming: bool = False) -> Generator[numpy.ndarray, NoneType, NoneType]"
+    },
+    {
+      "id": "cold_torch_compile_trap",
+      "cold_load_sec": 138.62,
+      "warm_load_sec": 38.51,
+      "note": "First from_pretrained runs torch._inductor warmup; logs 'Not enough SMs to use max_autotune_gemm mode' on L4 (58 SMs), 8.93s/it x 10 = 89s compile overhead."
+    },
+    {
+      "id": "denoiser_overhead",
+      "load_sec_with_denoiser": 79.26,
+      "idle_vram_gb_with_denoiser": 6.088,
+      "delta_load_sec": 40.75,
+      "delta_vram_gb": 0.125,
+      "note": "load_denoiser=True fetches zipenhancer_ans_multiloss_16k_base from ModelScope at ~200-400KB/s (~42s extra startup), +0.125GB VRAM."
+    },
+    {
+      "id": "clone_ctrl_first_call_spike",
+      "wall_sec": 24.584,
+      "audio_sec": 5.44,
+      "rtf": 4.5191,
+      "note": "First reference_wav_path call triggers shape re-trace/overhead (4.52 RTF vs 0.90 RTF on subsequent ultimate_clone)."
+    },
+    {
+      "id": "nano_vllm_install_failed",
+      "error": "Python >=3.10,<3.13; 2.0.0rc1 Requires-Python >=3.10,<3.13; 2.0.1 Requires-Python >=3.10,<3.13; 2.0.2 Requires-Python >=3.10,<3.13; 2.0.3 Requires-Python >=3.10,<3.13; 2.0.4 Requires-Python >=3.10,<3.13; 2.0.5 Requires-Python >=3.10,<3.13\nERROR: Could not find a version that satisfies the requirement nano-vllm-voxcpm (from versions: none)\nERROR: No matching distribution found for nano-vllm-voxcpm\n"
+    }
+  ]
+}
