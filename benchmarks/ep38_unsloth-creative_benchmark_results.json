@@ -1,0 +1,354 @@
+{
+  "episode": 38,
+  "project_id": "2027-01-01_unsloth-creative-studio-vs-saas",
+  "target_repo": "https://github.com/unslothai/unsloth",
+  "target_release": "v0.1.945-beta (2026-12-31T13:18:42Z, Creative Studio Fixes + Faster Qwen4)",
+  "hardware": {
+    "raw": "NVIDIA L4, 23034 MiB, 580.82.07, 8.9",
+    "name": "NVIDIA L4",
+    "memory_total": "23034 MiB",
+    "driver": "580.82.07",
+    "compute_cap": "8.9",
+    "vcpu": 12,
+    "ram_gb": 52,
+    "disk_free": "216G",
+    "hourly_usd": 0.34
+  },
+  "licenses_audit": {
+    "unsloth_root_repo_badge": "Apache-2.0",
+    "unsloth_studio_dir": "AGPL-3.0-only (/studio/LICENSE.AGPL-3.0)",
+    "unsloth_zoo": "LGPL-3.0",
+    "unsloth_stable_diffusion_cpp": "MIT",
+    "unsloth_llama_cpp": "MIT",
+    "unsloth_audio_cpp": "NOASSERTION (verify before commercial redistribution)",
+    "sdxl_base_1_0": "CreativeML Open RAIL++-M",
+    "wan2_2_ti2v_5b": "Apache-2.0",
+    "kokoro_82m": "Apache-2.0",
+    "verified_agpl_header": "GNU AFFERO GENERAL PUBLIC LICENSE\n                       Version 3, 19 November 2007\n\n Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>\n Everyone is permitted to copy and distribute verbatim copies"
+  },
+  "engines": {
+    "stable_diffusion_cpp": {
+      "release": "master-982-0518b34-u948c5de (cuda13)",
+      "zip_mb": 175.6,
+      "dl_sec": 4.86,
+      "unpacked_mb": 264.8,
+      "binary": "/content/ep38_work/sdcpp_cuda13/sd-master-982-0518b34-u948c5de-bin-Linux-Ubuntu-22.04-x86_64-cuda13/sd-cli",
+      "has_diffusion_fa": true,
+      "has_flow_shift": true,
+      "has_offload_cpu": true,
+      "has_video_frames": true,
+      "has_vid_gen_mode": true,
+      "help_snippet": "stable-diffusion.cpp version master-982-0518b34-u948c5de, commit 948c5de68a9e3ff052cbdebd963b616c15d47ec0\nUsage: /content/ep38_work/sdcpp_cuda13/sd-master-982-0518b34-u948c5de-bin-Linux-Ubuntu-22.04-x86_64-cuda13/sd-cli [options]\n\nCLI Options:\n  --input-frames <string>            directory of ordered RGB frames for vid_upscale (use -i for a single image)\n  -o, --output <string>              path to write result image to. you can use printf-style %d format specifiers for\n                                     image sequences (default: ./output.png) (eg. output_%03d.png). Single-file video\n                                     outputs support .avi, .webm, and animated .webp\n  --image <string>                   path to the image or video to inspect (for metadata mode)\n  --metadata-format <string>         metadata output format, one of [text, json] (default: text)\n  --preview-path <string>            path to write preview image to (default: ./preview.png). For image generation, the\n                                     filename can have %03d placeholder for sequential numbering. Multi-frame previews\n                                     support .avi, .webm, and animated .webp\n  --imat-out <string>                compute the imatrix for this run and save it to the provided path\n  --upscale-factor <int>             required positive video upscale factor (RelayVSR: 2 or 4; SeedVR2: integer)\n  --vsr-window-size <int>            RelayVSR window including both endpoints (default: 16)\n  --vsr-temporal-chunk-size <int>    SeedVR2 input frames per independent chunk: 1 or 4n+1 (default: 5)\n  --preview-interval <int>           preview interval: in each sampling pass, positive N updates every Nth denoiser step\n                                     and -N previews only completed logical step N; 0 previews the final completed step\n                                     of the first pass (base-resolution or high-noise). Default: 1\n  --output-begin-idx <int>           starting index for output"
+    },
+    "audio_cpp_cuda13": {
+      "release": "v0.9.10-preview-unsloth.1 (cuda13)",
+      "tar_mb": 192.4,
+      "dl_sec": 2.72,
+      "unpacked_mb": 271.02,
+      "executables": [
+        "audiocpp_server"
+      ],
+      "binary": "/content/ep38_work/audiocpp_cuda13/audiocpp_server",
+      "help_snippet": "audiocpp_server [--config <server.json>] [--ui] [--host <ip|unix:path>] [--port <port>] [--backend <backend>]\n                [--device <id> | --device-name <name>] [--list-devices [--json]] [--threads <n>] [--busy-timeout-ms <ms>]\n                [--max-loaded-models <n>] [--idle-unload-ms <ms>] [--min-free-memory-mb <mb>]\n                [--model-spec-override <json-or-directory|embedded>] [--voice-dir <directory>]\n                [--frontend-listener <name>] [--frontend-option key=value]\n                [--model <path> --family <family>] [--model-id <id>] [--task <task>] [--mode offline|streaming]\n                [--load-option key=value] [--session-option key=value] [--request-option key=value]\n                [--voice-ref <wav>] [--reference-text <text>] [--voice-id <id>]\n                [--log] [--log-file <path>] [--load-progress 0|1]\n                [--cors-origins <origins>] [--resample-kernel-cache-mb <mb>]\n  --version                        print build version, commit, compiler, platform, and enabled backends\n  --parallel-jobs                  opt into the experimental parallel runtime; per-model slots default to 1\n  --ui                             serve the embedded WebUI\n  --no-ui                          disable the embedded WebUI\n  --ui-management                  allow WebUI model management and downloads; requires\n                                   AUDIOCPP_BUILD_NATIVE_MODEL_MANAGER=ON at build time\n  --models-root <directory>         default WebUI models folder; overrides config models_root\n  --model <path> --family <family>  configure a model without a config file, or override its entry\n  --model-id <id>                  model id; required to override a multi-model config\n  --load-option/--session-option   merge model options by key; CLI values override config values\n  --request-option key=value      default request option; explicit HTTP request values override it\n                                   common CLI flags such as --seed and --temperatu"
+    }
+  },
+  "downloads": {
+    "sdxl_base": {
+      "repo": "stabilityai/stable-diffusion-xl-base-1.0",
+      "file": "sd_xl_base_1.0.safetensors",
+      "size_gb": 6.938,
+      "dl_sec": 0.21
+    },
+    "fastwan_q6k": {
+      "repo": "Green-Sky/FastWan2.2-TI2V-5B-FullAttn-GGUF",
+      "file": "FastWan2.2-TI2V-5B-q6_k.gguf",
+      "size_gb": 4.21,
+      "dl_sec": 0.11
+    },
+    "wan22_q6k": {
+      "repo": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+      "file": "Wan2.2-TI2V-5B-Q6_K.gguf",
+      "size_gb": 4.212,
+      "dl_sec": 0.1
+    },
+    "wan22_vae": {
+      "repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+      "file": "split_files/vae/wan2.2_vae.safetensors",
+      "size_gb": 1.409,
+      "dl_sec": 0.21
+    },
+    "umt5_q4km": {
+      "repo": "city96/umt5-xxl-encoder-gguf",
+      "file": "umt5-xxl-encoder-Q4_K_M.gguf",
+      "size_gb": 3.655,
+      "dl_sec": 0.1
+    },
+    "kokoro_f16": {
+      "repo": "mmwillet2/Kokoro_GGUF",
+      "file": "Kokoro_espeak_F16.gguf",
+      "size_gb": 0.202,
+      "dl_sec": 0.11
+    }
+  },
+  "sdxl_benchmarks": {
+    "sdxl_1024_20steps_cold": {
+      "rc": 0,
+      "wall_sec": 17.83,
+      "sampling_sec": 14.71,
+      "vae_decode_sec": null,
+      "steps": 20,
+      "cost_per_1k_imgs_usd": 1.68,
+      "vram": {
+        "peak_vram_mb": 11150.0,
+        "peak_vram_gb": 10.89,
+        "peak_gpu_util_pct": 100.0,
+        "samples": 65
+      },
+      "image": {
+        "exists": true,
+        "size_kb": 1970.9,
+        "resolution": "1024x1024",
+        "mean_rgb": 100.1,
+        "std_rgb": 48.16,
+        "laplacian_sharpness": 519.05
+      },
+      "log_tail": "                                          |   6/140 -   8.79MB/s\u001b[K\n  |##################################################| 140/140 -   2.56GB/s\u001b[K\n[I] loading tensors completed, taking 0.04s (read: 0.00s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.02s) --- model_loader.cpp:1458\n[I] latent 1 decoded, taking 0.97s --- image.cpp:773\n[I] decode_first_stage completed, taking 0.97s --- image.cpp:777\n[I] generate_image completed in 16.50s --- image.cpp:1293\n[I] save result image 0 to '/content/ep38_work/outputs/sdxl_cold_20.png' (success) --- main.cpp:513\n[I] 1/1 images saved --- main.cpp:592\n"
+    },
+    "sdxl_1024_20steps_warm": {
+      "rc": 0,
+      "wall_sec": 15.61,
+      "sampling_sec": 12.96,
+      "vae_decode_sec": null,
+      "steps": 20,
+      "cost_per_1k_imgs_usd": 1.47,
+      "vram": {
+        "peak_vram_mb": 11150.0,
+        "peak_vram_gb": 10.89,
+        "peak_gpu_util_pct": 100.0,
+        "samples": 57
+      },
+      "image": {
+        "exists": true,
+        "size_kb": 1970.9,
+        "resolution": "1024x1024",
+        "mean_rgb": 100.1,
+        "std_rgb": 48.16,
+        "laplacian_sharpness": 519.05
+      },
+      "log_tail": "                                          |   5/140 -   0.33MB/s\u001b[K\n  |##################################################| 140/140 -   2.71GB/s\u001b[K\n[I] loading tensors completed, taking 0.03s (read: 0.00s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.02s) --- model_loader.cpp:1458\n[I] latent 1 decoded, taking 0.97s --- image.cpp:773\n[I] decode_first_stage completed, taking 0.97s --- image.cpp:777\n[I] generate_image completed in 14.71s --- image.cpp:1293\n[I] save result image 0 to '/content/ep38_work/outputs/sdxl_warm_20.png' (success) --- main.cpp:513\n[I] 1/1 images saved --- main.cpp:592\n"
+    },
+    "sdxl_1024_25steps": {
+      "rc": 0,
+      "wall_sec": 18.47,
+      "sampling_sec": 15.84,
+      "vae_decode_sec": null,
+      "steps": 25,
+      "cost_per_1k_imgs_usd": 1.74,
+      "vram": {
+        "peak_vram_mb": 11150.0,
+        "peak_vram_gb": 10.89,
+        "peak_gpu_util_pct": 100.0,
+        "samples": 67
+      },
+      "image": {
+        "exists": true,
+        "size_kb": 1994.0,
+        "resolution": "1024x1024",
+        "mean_rgb": 103.75,
+        "std_rgb": 48.69,
+        "laplacian_sharpness": 471.49
+      },
+      "log_tail": "                                               |   6/140 -   8.79MB/s\u001b[K\n  |##################################################| 140/140 -   2.79GB/s\u001b[K\n[I] loading tensors completed, taking 0.03s (read: 0.00s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.02s) --- model_loader.cpp:1458\n[I] latent 1 decoded, taking 0.98s --- image.cpp:773\n[I] decode_first_stage completed, taking 0.98s --- image.cpp:777\n[I] generate_image completed in 17.56s --- image.cpp:1293\n[I] save result image 0 to '/content/ep38_work/outputs/sdxl_25.png' (success) --- main.cpp:513\n[I] 1/1 images saved --- main.cpp:592\n"
+    }
+  },
+  "video_benchmarks": {
+    "fastwan22_q6k_3steps_33f": {
+      "rc": 0,
+      "wall_sec": 24.79,
+      "sampling_sec": 5.49,
+      "steps": 3,
+      "cfg": 1.0,
+      "frames": 33,
+      "fps": 16,
+      "resolution": "832x480",
+      "used_offload_to_cpu": false,
+      "sec_per_video_sec": 12.03,
+      "usd_per_video_min": 0.068,
+      "vram": {
+        "peak_vram_mb": 19758.0,
+        "peak_vram_gb": 19.29,
+        "peak_gpu_util_pct": 100.0,
+        "samples": 90
+      },
+      "video_metrics": {
+        "exists": true,
+        "size_mb": 0.36,
+        "resolution": "832x480",
+        "frames": 33,
+        "fps": 16.0,
+        "duration_sec": 2.06,
+        "mean_luma": 86.18,
+        "mean_frame_diff": 8.678,
+        "max_frame_diff": 12.047,
+        "mean_sharpness": 93.03
+      },
+      "log_tail": "/3 -   1.28s/it\u001b[K\n  |==================================================| 3/3 -   1.27s/it\u001b[K\n[I] sampling completed, taking 5.49s --- video.cpp:2105\n[I] generating latent video completed, taking 5.52s --- video.cpp:2276\n[I] wan_vae build cached graph cut plan done (taking 5 ms) --- ggml_graph_cut.cpp:1037\n\n  |####                                              |   7/110 -   2.24MB/s\u001b[K\n  |#############################                     |  62/110 -   3.33GB/s\u001b[K\n  |##################################################| 110/110 -   3.41GB/s\u001b[K\n[I] loading tensors completed, taking 0.30s (read: 0.04s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.20s) --- model_loader.cpp:1458\n[I] decode_first_stage completed, taking 16.13s --- video.cpp:1323\n[I] generate_video completed in 23.33s --- video.cpp:2364\n[I] save result video to '/content/ep38_work/outputs/fastwan_3s_33f.avi' --- main.cpp:566\n"
+    },
+    "fastwan22_q6k_4steps_33f": {
+      "rc": 0,
+      "wall_sec": 25.95,
+      "sampling_sec": 6.41,
+      "steps": 4,
+      "cfg": 1.0,
+      "frames": 33,
+      "fps": 16,
+      "resolution": "832x480",
+      "used_offload_to_cpu": false,
+      "sec_per_video_sec": 12.6,
+      "usd_per_video_min": 0.071,
+      "vram": {
+        "peak_vram_mb": 19758.0,
+        "peak_vram_gb": 19.29,
+        "peak_gpu_util_pct": 100.0,
+        "samples": 95
+      },
+      "video_metrics": {
+        "exists": true,
+        "size_mb": 0.37,
+        "resolution": "832x480",
+        "frames": 33,
+        "fps": 16.0,
+        "duration_sec": 2.06,
+        "mean_luma": 91.86,
+        "mean_frame_diff": 11.892,
+        "max_frame_diff": 24.954,
+        "mean_sharpness": 113.79
+      },
+      "log_tail": "/4 -   1.28s/it\u001b[K\n  |==================================================| 4/4 -   1.28s/it\u001b[K\n[I] sampling completed, taking 6.41s --- video.cpp:2105\n[I] generating latent video completed, taking 6.44s --- video.cpp:2276\n[I] wan_vae build cached graph cut plan done (taking 4 ms) --- ggml_graph_cut.cpp:1037\n\n  |####                                              |   7/110 -   4.49MB/s\u001b[K\n  |##############################                    |  64/110 -   2.82GB/s\u001b[K\n  |##################################################| 110/110 -   3.18GB/s\u001b[K\n[I] loading tensors completed, taking 0.32s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.20s) --- model_loader.cpp:1458\n[I] decode_first_stage completed, taking 16.29s --- video.cpp:1323\n[I] generate_video completed in 24.47s --- video.cpp:2364\n[I] save result video to '/content/ep38_work/outputs/fastwan_4s_33f.avi' --- main.cpp:566\n"
+    },
+    "wan22_q6k_20steps_33f": {
+      "rc": 0,
+      "wall_sec": 73.32,
+      "sampling_sec": 53.61,
+      "steps": 20,
+      "cfg": 5.0,
+      "frames": 33,
+      "fps": 16,
+      "resolution": "832x480",
+      "used_offload_to_cpu": false,
+      "sec_per_video_sec": 35.59,
+      "usd_per_video_min": 0.202,
+      "vram": {
+        "peak_vram_mb": 19764.0,
+        "peak_vram_gb": 19.3,
+        "peak_gpu_util_pct": 100.0,
+        "samples": 265
+      },
+      "video_metrics": {
+        "exists": true,
+        "size_mb": 0.17,
+        "resolution": "832x480",
+        "frames": 33,
+        "fps": 16.0,
+        "duration_sec": 2.06,
+        "mean_luma": 31.3,
+        "mean_frame_diff": 4.414,
+        "max_frame_diff": 8.435,
+        "mean_sharpness": 29.72
+      },
+      "log_tail": " - ETA 00:02\u001b[K\n  |==================================================| 20/20 -   2.63s/it\u001b[K\n[I] sampling completed, taking 53.61s --- video.cpp:2105\n[I] generating latent video completed, taking 53.64s --- video.cpp:2276\n[I] wan_vae build cached graph cut plan done (taking 4 ms) --- ggml_graph_cut.cpp:1037\n\n  |####                                              |   7/110 -   1.02MB/s\u001b[K\n  |###############################                   |  66/110 -   3.07GB/s\u001b[K\n  |##################################################| 110/110 -   3.28GB/s\u001b[K\n[I] loading tensors completed, taking 0.31s (read: 0.05s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.20s) --- model_loader.cpp:1458\n[I] decode_first_stage completed, taking 16.49s --- video.cpp:1323\n[I] generate_video completed in 71.87s --- video.cpp:2364\n[I] save result video to '/content/ep38_work/outputs/wan22_20s_33f.avi' --- main.cpp:566\n"
+    },
+    "fastwan_vs_wan22_wall_speedup": 2.96,
+    "fastwan_vs_wan22_sampling_speedup": 9.77
+  },
+  "audio_benchmarks": {
+    "kokoro_f16_cuda13": {
+      "rc": 1,
+      "error": "server not ready",
+      "vram": {
+        "peak_vram_mb": 0.0,
+        "peak_vram_gb": 0.0,
+        "peak_gpu_util_pct": 0.0,
+        "samples": 4
+      },
+      "log_tail": "audiocpp_server failed: creating a server model requires --model and --family\n"
+    },
+    "kokoro_addon": {
+      "binary": "/content/ep38_kokoro/audiocpp/audiocpp_server",
+      "model": "/content/ep38_kokoro/m/Kokoro-82M-GGUF/kokoro-82m-q8_0.gguf",
+      "devices": "ggml_cuda_init: found 1 CUDA devices (Total VRAM: 22563 MiB):\n  Device 0: NVIDIA L4, compute capability 8.9, VMM: yes, VRAM: 22563 MiB\navailable_devices=2\nCUDA:0 \"NVIDIA L4\" [GPU]\nCPU:0 \"Intel(R) Xeon(R) CPU @ 2.20GHz\" [CPU]\nselect with: --backend <cuda|hip|vulkan|metal|webgpu|sycl|cpu> --device <in",
+      "community_gguf_trap": {
+        "repo": "mmwillet2/Kokoro_GGUF/Kokoro_espeak_F16.gguf",
+        "error": "gguf_init_from_file_ptr: tensor name 406 is too long: 64 >= 64; failed to read GGUF metadata",
+        "fix": "Must use audio-cpp/audio.cpp-gguf (e.g. Kokoro-82M-GGUF/kokoro-82m-q8_0.gguf, 189.6 MB)"
+      },
+      "cuda": {
+        "rc": 0,
+        "cold_sec": 1.131,
+        "warm_sec": 0.9,
+        "chars": 207,
+        "audio": {
+          "exists": true,
+          "size_kb": 740.7,
+          "sample_rate": 24000,
+          "channels": 1,
+          "duration_sec": 15.8,
+          "rms": 0.0518
+        },
+        "rtf_warm": 17.56,
+        "usd_per_1m_chars": 0.4106,
+        "peak_vram_gb": 2.46
+      },
+      "cpu": {
+        "rc": 0,
+        "cold_sec": 11.637,
+        "warm_sec": 11.204,
+        "chars": 207,
+        "audio": {
+          "exists": true,
+          "size_kb": 743.0,
+          "sample_rate": 24000,
+          "channels": 1,
+          "duration_sec": 15.85,
+          "rms": 0.0518
+        },
+        "rtf_warm": 1.41,
+        "usd_per_1m_chars": 5.1119,
+        "peak_vram_gb": 0.0
+      }
+    }
+  },
+  "cost_ledger": {
+    "saas_monthly_bundle_standard_usd": {
+      "chatgpt_plus": 20.0,
+      "midjourney_standard": 30.0,
+      "runway_standard": 15.0,
+      "elevenlabs_creator": 22.0,
+      "total": 87.0
+    },
+    "saas_monthly_bundle_pro_usd": {
+      "chatgpt_plus": 20.0,
+      "midjourney_pro": 60.0,
+      "runway_pro": 35.0,
+      "elevenlabs_creator": 22.0,
+      "total": 137.0
+    },
+    "l4_cloud_burst_15hr_usd": 5.1,
+    "l4_cloud_burst_20hr_usd": 6.8,
+    "l4_always_on_24x7_730hr_usd": 248.2,
+    "sdxl_l4_usd_per_1k_1024px": 1.47,
+    "openai_gpt_image_1_med_per_1k_usd": 40.0,
+    "runway_gen4_turbo_usd_per_min": 3.0,
+    "fastwan_l4_usd_per_min": 0.068,
+    "elevenlabs_overage_usd_per_1m_chars": 99.0,
+    "kokoro_l4_usd_per_1m_chars": 0.4106,
+    "disk_usage_models_gb": 19.21
+  },
+  "cuda12_trap": {
+    "tested_binary": "sd-master-982-0518b34-u948c5de-bin-Linux-Ubuntu-22.04-x86_64-cuda12.zip",
+    "rc": 127,
+    "error": "error while loading shared libraries: libcudart.so.12: cannot open shared object file: No such file or directory",
+    "fix": "Use the cuda13 prebuilt binary on CUDA 13 hosts (Driver 580+)"
+  },
+  "total_bench_wall_sec": 194.6
+}
