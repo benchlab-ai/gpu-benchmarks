@@ -1,0 +1,480 @@
+{
+  "project_id": "2026-12-30_raea-agent-video-engine-benchmark",
+  "target_repo": "shinyobjectz/raea",
+  "timestamp_utc": "2027-01-01T03:21:28.772496+00:00",
+  "system": {
+    "os": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nVERSION_ID=\"24.04\"",
+    "glibc": "ldd (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39",
+    "gpu": "NVIDIA L4, 23034 MiB, 580.82.07",
+    "cpu": "12\nModel name:                              Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "ffmpeg_h264_encoders": "V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)\n V....D libx264rgb           libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB (codec h264)\n V....D h264_nvenc           NVIDIA NVENC H.264 encoder (codec h264)\n V....D h264_vaapi           H.264/AVC (VAAPI) (codec h264)"
+  },
+  "vulkan_unlock": {
+    "mounted_nvidia_libs_before": [
+      "/usr/lib/pkgconfig/nvidia-ml-13.0.pc"
+    ],
+    "nvidia_env": "LIBRARY_PATH=/usr/local/cuda/lib64/stubs\nNV_CUDA_NSIGHT_COMPUTE_VERSION=13.0.3-1\nLD_LIBRARY_PATH=/usr/lib64-nvidia\nNV_CUDNN_PACKAGE_NAME=libcudnn9-cuda-13\nNV_CUDNN_PACKAGE=libcudnn9-cuda-13=9.14.0.64-1\nCUDA_VERSION=13.0.3\nNVIDIA_REQUIRE_CUDA=cuda>=13.0 brand=unknown,driver>=535,driver<536 brand=grid,driver>=535,driver<536 brand=tesla,driver>=535,driver<536 brand=nvidia,driver>=535,driver<536 brand=quadro,driver>=535,driver<536 brand=quadrortx,driver>=535,driver<536 brand=nvidiartx,driver>=535,driver<536 brand=vapps,driver>=535,driver<536 brand=vpc,driver>=535,driver<536 brand=vcs,driver>=535,driver<536 brand=vws,driver>=535,driver<536 brand=cloudgaming,driver>=535,driver<536 brand=unknown,driver>=550,driver<551 brand=grid,driver>=550,driver<551 brand=tesla,driver>=550,driver<551 brand=nvidia,driver>=550,driver<551 brand=quadro,driver>=550,driver<551 brand=quadrortx,driver>=550,driver<551 brand=nvidiartx,driver>=550,driver<551 brand=vapps,driver>=550,driver<551 brand=vpc,driver>=550,driver<551 brand=vcs,driver>=550,driver<551 brand=vws,driver>=550,driver<551 brand=cloudgaming,driver>=550,driver<551 brand=unknown,driver>=565,driver<566 brand=grid,driver>=565,driver<566 brand=tesla,driver>=565,driver<566 brand=nvidia,driver>=565,driver<566 brand=quadro,driver>=565,driver<566 brand=quadrortx,driver>=565,driver<566 brand=nvidiartx,driver>=565,driver<566 brand=vapps,driver>=565,driver<566 brand=vpc,driver>=565,driver<566 brand=vcs,driver>=565,driver<566 brand=vws,driver>=565,driver<566 brand=cloudgaming,driver>=565,driver<566 brand=unknown,driver>=570,driver<571 brand=grid,driver>=570,driver<571 brand=tesla,driver>=570,driver<571 brand=nvidia,driver>=570,driver<571 brand=quadro,driver>=570,driver<571 brand=quadrortx,driver>=570,driver<571 brand=nvidiartx,driver>=570,driver<571 brand=vapps,driver>=570,driver<571 brand=vpc,driver>=570,driver<571 brand=vcs,driver>=570,driver<571 brand=vws,driver>=570,driver<571 brand=cloudgaming,driver>=570,driver<571 brand=unknown,driver>=575,driver<576 brand=grid,driver>=575,driver<576 brand=tesla,driver>=575,driver<576 brand=nvidia,driver>=575,driver<576 brand=quadro,driver>=575,driver<576 brand=quadrortx,driver>=575,driver<576 brand=nvidiartx,driver>=575,driver<576 brand=vapps,driver>=575,driver<576 brand=vpc,driver>=575,driver<576 brand=vcs,driver>=575,driver<576 brand=vws,driver>=575,driver<576 brand=cloudgaming,driver>=575,driver<576\nNVIDIA_DRIVER_CAPABILITIES=compute,utility\nNV_CUDA_LIB_VERSION=13.0.3-1\nNV_CUDA_CUDART_VERSION=13.0.96-1\nNV_CUDNN_PACKAGE_DEV=libcudnn9-dev-cuda-13=9.14.0.64-1\nPATH=/opt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin\nNV_LIBNCCL_PACKAGE=libnccl2=2.28.3-1+cuda13.0\nNVIDIA_PRODUCT_NAME=CUDA\nNV_CUDA_CUDART_DEV_VERSION=13.0.96-1\nNV_CUDA_NSIGHT_COMPUTE_DEV_PACKAGE=cuda-nsight-compute-13-0=13.0.3-1\nNV_LIBNCCL_DEV_PACKAGE=libnccl-dev=2.28.3-1+cuda13.0\nNVIDIA_VISIBLE_DEVICES=all\nNV_CUDNN_PACKAGE_DEV_HEADERS=libcudnn9-headers-cuda-13=9.14.0.64-1",
+    "dev_nvidia": "crw-rw-rw- 1 root root 195,   0 Jan  1 02:56 /dev/nvidia0\ncrw-rw-rw- 1 root root 195, 255 Jan  1 02:56 /dev/nvidiactl\ncrw-rw-rw- 1 root root 241,   0 Jan  1 02:56 /dev/nvidia-uvm\ncrw-rw-rw- 1 root root 241,   1 Jan  1 02:56 /dev/nvidia-uvm-tools\n\n/dev/nvidia-caps:\ntotal 0\ndrwxr-xr-x 2 root root     80 Jan  1 02:56 .\ndrwxr-xr-x 6 root root    460 Jan  1 02:56 ..\ncr-------- 1 root root 244, 1 Jan  1 02:56 nvidia-cap1\ncr--r--r-- 1 root root 244, 2 Jan  1 02:56 nvidia-cap2",
+    "ldconfig_before": "libvulkan.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libvulkan.so.1",
+    "driver_version": "580.82.07",
+    "apt_search_gl": "libnvidia-gl-580 - NVIDIA OpenGL/GLX/EGL/GLES GLVND libraries and Vulkan ICD\nlibnvidia-gl-580-server - NVIDIA OpenGL/GLX/EGL/GLES GLVND libraries and Vulkan ICD",
+    "apt_install_gl": {
+      "pkg": "libnvidia-gl-580",
+      "rc": 0,
+      "sec": 26.139,
+      "stderr": ""
+    },
+    "wrote_nvidia_icd_json": true,
+    "vulkaninfo_after_nvidia_fix": "'DISPLAY' environment variable not set... skipping surface info\nerror: XDG_RUNTIME_DIR is invalid or not set in the environment.\n==========\nVULKANINFO\n==========\n\nVulkan Instance Version: 1.3.275\n\n\nInstance Extensions: count = 23\n-------------------------------\nVK_EXT_acquire_drm_display             : extension revision 1\nVK_EXT_acquire_xlib_display            : extension revision 1\nVK_EXT_debug_report                    : extension revision 10\nVK_EXT_debug_utils                     : extension revision 2\nVK_EXT_direct_mode_display             : extension revision 1\nVK_EXT_display_surface_counter         : extension revision 1\nVK_EXT_surface_maintenance1            : extension revision 1\nVK_EXT_swapchain_colorspace            : extension revision 5\nVK_KHR_device_group_creation           : extension revision 1\nVK_KHR_display                         : extension revision 23\nVK_KHR_external_fence_capabilities     : extension revision 1\nVK_KHR_external_memory_capabilities    : extension revision 1\nVK_KHR_external_semaphore_capabilities : extension revision 1\nVK_KHR_get_display_properties2         : extension revision 1\nVK_KHR_get_physical_device_properties2 : extension revision 2\nVK_KHR_get_surface_capabilities2       : extension revision 1\nVK_KHR_portability_enumeration         : extension revision 1\nVK_KHR_surface                         : extension revision 25\nVK_KHR_surface_protected_capabilities  : extension revision 1\nVK_KHR_wayland_surface                 : extension revision 6\nVK_KHR_xcb_surface                     : extension revision 6\nVK_KHR_xlib_surface                    : extension revision 6\nVK_LUNARG_direct_driver_loading        : extension revision 1\n\nInstance Layers: count = 2\n--------------------------\nVK_LAYER_NV_optimus NVIDIA Optimus layer 1.4.312  version 1\nVK_LAYER_NV_present NVIDIA GR2608 layer  1.4.312  version 1\n\nDevices:\n========\nGPU0:\n\tapiVersion         = 1.4.312\n\tdriverVersion      = 580.82.7.0\n\tvendorID           = 0x10de\n\tdeviceID           = 0x27b8\n\tdeviceType         = PHYSICAL_DEVICE_TYPE_DISCRETE_GPU\n\tdeviceName         = NVIDIA L4\n\tdriverID           = DRIVER_ID_NVIDIA_PROPRIETARY\n\tdriverName         = NVIDIA\n\tdriverInfo         = 580.82.07\n\tconformanceVersion = 1.4.1.3\n\tdeviceUUID         = 34cf3a3d-6a97-4adf-1806-4dc2fd363d20\n\tdriverUUID         = 9f0ca2e6-e286-58ca-9104-ba18a63d5a2a",
+    "nvidia_vulkan_working": true,
+    "vulkan_rt_extensions": "deviceName        = NVIDIA L4\n\tVK_KHR_acceleration_structure                 : extension revision 13\n\tVK_KHR_ray_tracing_pipeline                   : extension revision 1\n\tdeviceName        = NVIDIA L4\n\tVK_KHR_acceleration_structure                 : extension revision 13\n\tVK_KHR_ray_tracing_pipeline                   : extension revision 1"
+  },
+  "install_audit": {
+    "mode": "official_prebuilt_binary",
+    "version": "0.3.1",
+    "install_size": "196M\t/root/.raea"
+  },
+  "tests": {
+    "banner_180f": {
+      "cold": {
+        "cmd": "raea render \"/content/raea_bench/raea_repo/.github/readme/banner.tsx\" \"/content/raea_bench/banner_cold.mp4\"",
+        "rc": 0,
+        "sec": 4.392,
+        "stdout": "180 frames in 3.7 s on NVIDIA: 580.82.07 580.82.7.0 (180 drawn: step 9.2 ms, draw 4.4 ms, out 3.2 ms)\n",
+        "stderr": "",
+        "peak_vram_mib": 328,
+        "peak_vram_gb": 0.32,
+        "mean_gpu_util_pct": 3.5,
+        "peak_gpu_util_pct": 10,
+        "samples": 25,
+        "probe": {
+          "exists": true,
+          "size_bytes": 8645838,
+          "width": 1600,
+          "height": 760,
+          "codec": "h264",
+          "r_frame_rate": "30/1",
+          "nb_frames": "180",
+          "duration_s": 6.0
+        },
+        "fps_effective": 40.98
+      },
+      "warm": {
+        "cmd": "raea render \"/content/raea_bench/raea_repo/.github/readme/banner.tsx\" \"/content/raea_bench/banner_warm.mp4\"",
+        "rc": 0,
+        "sec": 4.194,
+        "stdout": "180 frames in 3.5 s on NVIDIA: 580.82.07 580.82.7.0 (180 drawn: step 8.5 ms, draw 4.5 ms, out 2.9 ms)\n",
+        "stderr": "",
+        "peak_vram_mib": 328,
+        "peak_vram_gb": 0.32,
+        "mean_gpu_util_pct": 3.5,
+        "peak_gpu_util_pct": 10,
+        "samples": 24,
+        "probe": {
+          "exists": true,
+          "size_bytes": 8645838,
+          "width": 1600,
+          "height": 760,
+          "codec": "h264",
+          "r_frame_rate": "30/1",
+          "nb_frames": "180",
+          "duration_s": 6.0
+        },
+        "fps_effective": 42.92
+      },
+      "single_frame_png": {
+        "cmd": "raea render \"/content/raea_bench/raea_repo/.github/readme/banner.tsx\" \"/content/raea_bench/banner_f0.png\" --at 0:00",
+        "rc": 0,
+        "sec": 1.58,
+        "stdout": "frame 0, at 0.00 s, on NVIDIA: 580.82.07 580.82.7.0\n",
+        "stderr": "",
+        "peak_vram_mib": 89,
+        "peak_vram_gb": 0.087,
+        "mean_gpu_util_pct": 0.3,
+        "peak_gpu_util_pct": 1,
+        "samples": 10
+      }
+    },
+    "flight_96f": {
+      "parked_standard_png": {
+        "cmd": "raea render \"/content/raea_bench/raea_repo/.github/readme/flight.tsx\" \"/content/raea_bench/parked_standard.png\" --at 0:00 --in parked=yes",
+        "rc": 0,
+        "sec": 2.744,
+        "stdout": "frame 0, at 0.00 s, on NVIDIA: 580.82.07 580.82.7.0\nthe video is parked=yes\n",
+        "stderr": "",
+        "peak_vram_mib": 77,
+        "peak_vram_gb": 0.075,
+        "mean_gpu_util_pct": 0.2,
+        "peak_gpu_util_pct": 2,
+        "samples": 16
+      },
+      "parked_traced_png": {
+        "cmd": "raea render \"/content/raea_bench/raea_repo/.github/readme/flight.tsx\" \"/content/raea_bench/parked_traced.png\" --at 0:00 --in parked=yes,rays=on",
+        "rc": 0,
+        "sec": 4.139,
+        "stdout": "frame 0, at 0.00 s, on NVIDIA: 580.82.07 580.82.7.0, its light followed by NVIDIA L4's own ray tracing\nthe video is parked=yes,rays=on\n",
+        "stderr": "",
+        "peak_vram_mib": 563,
+        "peak_vram_gb": 0.55,
+        "mean_gpu_util_pct": 5.2,
+        "peak_gpu_util_pct": 43,
+        "samples": 24
+      },
+      "video_raster_96f": {
+        "cmd": "raea render \"/content/raea_bench/raea_repo/.github/readme/flight.tsx\" \"/content/raea_bench/flight_raster.mp4\"",
+        "rc": 0,
+        "sec": 4.932,
+        "stdout": "96 frames in 4.2 s on NVIDIA: 580.82.07 580.82.7.0 (96 drawn: step 8.0 ms, draw 21.9 ms, out 5.4 ms)\n",
+        "stderr": "",
+        "peak_vram_mib": 318,
+        "peak_vram_gb": 0.311,
+        "mean_gpu_util_pct": 2.0,
+        "peak_gpu_util_pct": 10,
+        "samples": 29,
+        "probe": {
+          "exists": true,
+          "size_bytes": 3916308,
+          "width": 1280,
+          "height": 640,
+          "codec": "h264",
+          "r_frame_rate": "24/1",
+          "nb_frames": "96",
+          "duration_s": 4.0
+        },
+        "fps_effective": 19.46
+      },
+      "video_raster_noroll_96f": {
+        "cmd": "raea render \"/content/raea_bench/raea_repo/.github/readme/flight.tsx\" \"/content/raea_bench/flight_noroll.mp4\" --in roll=off",
+        "rc": 0,
+        "sec": 4.662,
+        "stdout": "96 frames in 4.0 s on NVIDIA: 580.82.07 580.82.7.0 (96 drawn: step 8.0 ms, draw 19.1 ms, out 5.4 ms)\nthe video is roll=off\n",
+        "stderr": "",
+        "peak_vram_mib": 318,
+        "peak_vram_gb": 0.311,
+        "mean_gpu_util_pct": 1.8,
+        "peak_gpu_util_pct": 10,
+        "samples": 27,
+        "probe": {
+          "exists": true,
+          "size_bytes": 3971364,
+          "width": 1280,
+          "height": 640,
+          "codec": "h264",
+          "r_frame_rate": "24/1",
+          "nb_frames": "96",
+          "duration_s": 4.0
+        },
+        "fps_effective": 20.59
+      },
+      "video_raytraced_96f": {
+        "cmd": "raea render \"/content/raea_bench/raea_repo/.github/readme/flight.tsx\" \"/content/raea_bench/flight_rays_on.mp4\" --in rays=on",
+        "rc": 0,
+        "sec": 10.105,
+        "stdout": "96 frames in 9.3 s on NVIDIA: 580.82.07 580.82.7.0 (96 drawn: step 71.4 ms, draw 5.4 ms, out 0.2 ms)\nthe video is rays=on\n",
+        "stderr": "",
+        "peak_vram_mib": 837,
+        "peak_vram_gb": 0.817,
+        "mean_gpu_util_pct": 47.2,
+        "peak_gpu_util_pct": 84,
+        "samples": 57,
+        "probe": {
+          "exists": true,
+          "size_bytes": 4709615,
+          "width": 1280,
+          "height": 640,
+          "codec": "h264",
+          "r_frame_rate": "24/1",
+          "nb_frames": "96",
+          "duration_s": 4.0
+        },
+        "fps_effective": 9.5
+      }
+    },
+    "campaign_12ad": {
+      "single_1080x1920_150f": {
+        "cmd": "raea render \"/content/raea_bench/camp_part_clean/campaign.tsx\" \"/content/raea_bench/camp_part_clean/single.mp4\" --in opening=hook_speed,offer=tier_a",
+        "rc": 0,
+        "sec": 5.237,
+        "stdout": "150 frames in 4.5 s on NVIDIA: 580.82.07 580.82.7.0 (150 drawn: step 17.2 ms, draw 7.9 ms, out 2.0 ms)\nthe video is opening=hook_speed,offer=tier_a\n",
+        "stderr": "",
+        "peak_vram_mib": 445,
+        "peak_vram_gb": 0.435,
+        "mean_gpu_util_pct": 4.4,
+        "peak_gpu_util_pct": 9,
+        "probe": {
+          "exists": true,
+          "size_bytes": 439152,
+          "width": 1080,
+          "height": 1920,
+          "codec": "h264",
+          "nb_frames": "150",
+          "duration_s": 5.0
+        },
+        "fps_effective": 28.64
+      },
+      "clean_part_12ad_cold": {
+        "cmd": "raea render \"/content/raea_bench/camp_part_clean/campaign.tsx\" \"/content/raea_bench/camp_part_clean/ad_cold.mp4\" --all",
+        "rc": 0,
+        "sec": 5.927,
+        "stdout": "150 frames in 4.5 s on NVIDIA: 580.82.07 580.82.7.0 (150 drawn: step 17.7 ms, draw 7.9 ms, out 1.8 ms)\n",
+        "stderr": "",
+        "peak_vram_mib": 519,
+        "peak_vram_gb": 0.507,
+        "mean_gpu_util_pct": 4.4,
+        "peak_gpu_util_pct": 13,
+        "outputs_count": 1,
+        "total_frames": 150,
+        "fps_effective": 25.31,
+        "sample_probe": {
+          "exists": true,
+          "size_bytes": 439152,
+          "width": 1080,
+          "height": 1920,
+          "codec": "h264",
+          "nb_frames": "150",
+          "duration_s": 5.0
+        }
+      },
+      "clean_part_12ad_warm_price_edit": {
+        "cmd": "raea render \"/content/raea_bench/camp_part_clean/campaign.tsx\" \"/content/raea_bench/camp_part_clean/ad_warm.mp4\" --all",
+        "rc": 0,
+        "sec": 5.804,
+        "stdout": "150 frames in 4.4 s on NVIDIA: 580.82.07 580.82.7.0 (150 drawn: step 15.9 ms, draw 7.9 ms, out 2.3 ms)\n",
+        "stderr": "",
+        "peak_vram_mib": 371,
+        "peak_vram_gb": 0.362,
+        "mean_gpu_util_pct": 4.3,
+        "peak_gpu_util_pct": 11,
+        "outputs_count": 1,
+        "total_frames": 150,
+        "fps_effective": 25.84
+      },
+      "naive_overlay_12ad_cold": {
+        "cmd": "raea render \"/content/raea_bench/camp_naive_overlay/naive.tsx\" \"/content/raea_bench/camp_naive_overlay/ad_cold.mp4\" --all",
+        "rc": 0,
+        "sec": 6.443,
+        "stdout": "150 frames in 5.1 s on NVIDIA: 580.82.07 580.82.7.0 (150 drawn: step 19.6 ms, draw 9.8 ms, out 1.5 ms)\n",
+        "stderr": "",
+        "peak_vram_mib": 371,
+        "peak_vram_gb": 0.362,
+        "mean_gpu_util_pct": 4.5,
+        "peak_gpu_util_pct": 8,
+        "outputs_count": 1
+      },
+      "naive_overlay_12ad_warm_price_edit": {
+        "cmd": "raea render \"/content/raea_bench/camp_naive_overlay/naive.tsx\" \"/content/raea_bench/camp_naive_overlay/ad_warm.mp4\" --all",
+        "rc": 0,
+        "sec": 6.623,
+        "stdout": "150 frames in 5.2 s on NVIDIA: 580.82.07 580.82.7.0 (150 drawn: step 19.5 ms, draw 10.5 ms, out 1.9 ms)\n",
+        "stderr": "",
+        "peak_vram_mib": 371,
+        "peak_vram_gb": 0.362,
+        "mean_gpu_util_pct": 4.4,
+        "peak_gpu_util_pct": 8,
+        "outputs_count": 1
+      },
+      "single_4k_3840x2160_150f": {
+        "cmd": "raea render \"/content/raea_bench/camp_part_clean/campaign_4k.tsx\" \"/content/raea_bench/camp_part_clean/ad_4k.mp4\" --in opening=hook_speed,offer=tier_a",
+        "rc": 0,
+        "sec": 11.84,
+        "stdout": "150 frames in 11.1 s on NVIDIA: 580.82.07 580.82.7.0 (150 drawn: step 45.3 ms, draw 22.4 ms, out 3.4 ms)\nthe video is opening=hook_speed,offer=tier_a\n",
+        "stderr": "",
+        "peak_vram_mib": 683,
+        "peak_vram_gb": 0.667,
+        "mean_gpu_util_pct": 7.2,
+        "peak_gpu_util_pct": 19,
+        "probe": {
+          "exists": true,
+          "size_bytes": 413646,
+          "width": 3840,
+          "height": 2160,
+          "codec": "h264",
+          "nb_frames": "150",
+          "duration_s": 5.0
+        },
+        "fps_effective": 12.67
+      },
+      "ffmpeg_nvenc_12ad": {
+        "cmd": "for i in $(seq 1 12); do ffmpeg -v error -y -f lavfi -i \"color=c=0x070B16:s=1080x1920:r=30:d=5\" -vf \"drawbox=x=64:y=600:w=952:h=420:color=0x111A2E:t=fill,drawbox=x=112:y=780:w='160+720*min(1,t/4)':h=48:color=0x00E676:t=fill\" -c:v h264_nvenc -b:v 20M \"/content/raea_bench/ff_base/nv_$i.mp4\"; done",
+        "rc": 0,
+        "sec": 16.344,
+        "stdout": "",
+        "stderr": "",
+        "peak_vram_mib": 339,
+        "peak_vram_gb": 0.331,
+        "mean_gpu_util_pct": 5.8,
+        "peak_gpu_util_pct": 9,
+        "samples": 93,
+        "outputs_count": 12
+      },
+      "ffmpeg_libx264_12ad": {
+        "cmd": "for i in $(seq 1 12); do ffmpeg -v error -y -f lavfi -i \"color=c=0x070B16:s=1080x1920:r=30:d=5\" -vf \"drawbox=x=64:y=600:w=952:h=420:color=0x111A2E:t=fill,drawbox=x=112:y=780:w='160+720*min(1,t/4)':h=48:color=0x00E676:t=fill\" -c:v libx264 -preset fast -b:v 20M \"/content/raea_bench/ff_base/x264_$i.mp4\"; done",
+        "rc": 0,
+        "sec": 18.605,
+        "stdout": "",
+        "stderr": "",
+        "peak_vram_mib": 0,
+        "peak_vram_gb": 0.0,
+        "mean_gpu_util_pct": 0.0,
+        "peak_gpu_util_pct": 4,
+        "samples": 105,
+        "outputs_count": 12
+      }
+    },
+    "campaign_12ad_workspace": {
+      "clean_part_12ad_cold": {
+        "cmd": "raea render \"/content/raea_bench/ws_12ad_clean/campaign.tsx\" \"/content/raea_bench/ws_12ad_clean/ad_cold.mp4\" --all",
+        "rc": 0,
+        "sec": 14.094,
+        "stdout": "150 frames in 4.5 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 49.0 ms, draw 15.1 ms, out 2.8 ms)\nthe video is opening=hook_speed,offer=tier_a\nr1\n150 frames in 5.2 s on NVIDIA: 580.82.07 580.82.7.0 (150 drawn: step 18.5 ms, draw 9.1 ms, out 4.0 ms)\nthe video is opening=hook_speed,offer=tier_b\nr2\n150 frames in 5.2 s on NVIDIA: 580.82.07 580.82.7.0 (60 drawn: step 27.3 ms, draw 11.0 ms, out 3.6 ms)\nthe video is opening=hook_cost,offer=tier_b\nr3\n150 frames in 0.2 s on NVIDIA: 580.82.07 580.82.7.0 (0 drawn: step 0.0 ms, draw 0.0 ms, out 0.0 ms)\nthe video is opening=hook_cost,offer=tier_a\nr4\n150 frames in 1.4 s on NVIDIA: 580.82.07 580.82.7.0 (0 drawn: step 0.0 ms, draw 0.0 ms, out 0.0 ms)\nthe video is opening=hook_cost,offer=tier_c\n150 frames in 2.3 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 44.9 ms, draw 10.8 ms, out 1.8 ms)\nthe video is opening=hook_speed,offer=tier_c\nr5\nr6\n150 frames in 2.6 s on NVIDIA: 580.82.07 580.82.7.0 (60 drawn: step 25.7 ms, draw 9.2 ms, out 1.5 ms)\nthe video is opening=hook_vram,offer=tier_b\nr7\n150 frames in 1.0 s on NVIDIA: 580.82.07 580.82.7.0 (0 drawn: step 0.0 ms, draw 0.0 ms, out 0.0 ms)\nthe video is opening=hook_vram,offer=tier_a\nr8\n150 frames in 1.1 s on NVIDIA: 580.82.07 580.82.7.0 (0 drawn: step 0.0 ms, draw 0.0 ms, out 0.0 ms)\nthe video is opening=hook_vram,offer=tier_c\nr9\n150 frames in 2.3 s on NVIDIA: 580.82.07 580.82.7.0 (60 drawn: step 21.8 ms, draw 7.4 ms, out 1.6 ms)\nthe video is opening=hook_local,offer=tier_b\n150 frames in 2.2 s on NVIDIA: 580.82.07 580.82.7.0 (0 drawn: step 0.0 ms, draw 0.0 ms, out 0.0 ms)\nthe video is opening=hook_local,offer=tier_a\nr10\nr11\n150 frames in 2.2 s on NVIDIA: 580.82.07 580.82.7.0 (0 drawn: step 0.0 ms, draw 0.0 ms, out 0.0 ms)\nthe video is opening=hook_local,offer=tier_c\nr12\n",
+        "stderr": "waiting for a turn\nwaiting for a turn\nwaiting for a turn\nwaiting for a turn\nwaiting for a turn\nwaiting for a turn\nwaiting for a turn\nwaiting for a turn\n",
+        "peak_vram_mib": 972,
+        "peak_vram_gb": 0.949,
+        "mean_gpu_util_pct": 5.3,
+        "peak_gpu_util_pct": 34,
+        "drawn_frames_sum": 390,
+        "drawn_per_video": [
+          30,
+          150,
+          60,
+          0,
+          0,
+          30,
+          60,
+          0,
+          0,
+          60,
+          0,
+          0
+        ],
+        "outputs_count": 12,
+        "total_frames": 1800,
+        "fps_effective": 127.71,
+        "pieces_cached_count": 8
+      },
+      "clean_part_12ad_warm_price_edit": {
+        "cmd": "raea render \"/content/raea_bench/ws_12ad_clean/campaign.tsx\" \"/content/raea_bench/ws_12ad_clean/ad_warm.mp4\" --all",
+        "rc": 0,
+        "sec": 8.265,
+        "stdout": "150 frames in 2.1 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 41.4 ms, draw 10.9 ms, out 3.0 ms)\nthe video is opening=hook_speed,offer=tier_a\nr13\n150 frames in 2.1 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 39.2 ms, draw 11.9 ms, out 4.1 ms)\nthe video is opening=hook_speed,offer=tier_b\n150 frames in 2.1 s on NVIDIA: 580.82.07 580.82.7.0 (0 drawn: step 0.0 ms, draw 0.0 ms, out 0.0 ms)\nthe video is opening=hook_cost,offer=tier_b\nr14\nr15\n150 frames in 0.2 s on NVIDIA: 580.82.07 580.82.7.0 (0 drawn: step 0.0 ms, draw 0.0 ms, out 0.0 ms)\nthe video is opening=hook_cost,offer=tier_a\nr16\n150 frames in 0.2 s on NVIDIA: 580.82.07 580.82.7.0 (0 drawn: step 0.0 ms, draw 0.0 ms, out 0.0 ms)\nthe video is opening=hook_vram,offer=tier_a\nr17\n150 frames in 2.1 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 40.3 ms, draw 11.4 ms, out 1.5 ms)\nthe video is opening=hook_speed,offer=tier_c\n150 frames in 0.2 s on NVIDIA: 580.82.07 580.82.7.0 (0 drawn: step 0.0 ms, draw 0.0 ms, out 0.0 ms)\nthe video is opening=hook_vram,offer=tier_c\nr18\n150 frames in 1.6 s on NVIDIA: 580.82.07 580.82.7.0 (0 drawn: step 0.0 ms, draw 0.0 ms, out 0.0 ms)\nthe video is opening=hook_cost,offer=tier_c\nr19\nr20\n150 frames in 0.2 s on NVIDIA: 580.82.07 580.82.7.0 (0 drawn: step 0.0 ms, draw 0.0 ms, out 0.0 ms)\nthe video is opening=hook_vram,offer=tier_b\nr21\n150 frames in 0.2 s on NVIDIA: 580.82.07 580.82.7.0 (0 drawn: step 0.0 ms, draw 0.0 ms, out 0.0 ms)\nthe video is opening=hook_local,offer=tier_a\nr22\n150 frames in 0.2 s on NVIDIA: 580.82.07 580.82.7.0 (0 drawn: step 0.0 ms, draw 0.0 ms, out 0.0 ms)\nthe video is opening=hook_local,offer=tier_b\nr23\n150 frames in 0.2 s on NVIDIA: 580.82.07 580.82.7.0 (0 drawn: step 0.0 ms, draw 0.0 ms, out 0.0 ms)\nthe video is opening=hook_local,offer=tier_c\nr24\n",
+        "stderr": "waiting for a turn\nwaiting for a turn\nwaiting for a turn\nwaiting for a turn\nwaiting for a turn\nwaiting for a turn\nwaiting for a turn\n",
+        "peak_vram_mib": 688,
+        "peak_vram_gb": 0.672,
+        "mean_gpu_util_pct": 3.0,
+        "peak_gpu_util_pct": 17,
+        "drawn_frames_sum": 90,
+        "drawn_per_video": [
+          30,
+          30,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "outputs_count": 12,
+        "total_frames": 1800,
+        "fps_effective": 217.79
+      },
+      "naive_overlay_12ad_cold": {
+        "cmd": "raea render \"/content/raea_bench/ws_12ad_naive/naive.tsx\" \"/content/raea_bench/ws_12ad_naive/ad_cold.mp4\" --all",
+        "rc": 0,
+        "sec": 22.92,
+        "stdout": "150 frames in 6.0 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 54.2 ms, draw 19.4 ms, out 4.7 ms)\nthe video is opening=hook_speed,offer=tier_c\nr1\n150 frames in 7.1 s on NVIDIA: 580.82.07 580.82.7.0 (150 drawn: step 25.8 ms, draw 14.2 ms, out 4.2 ms)\nthe video is opening=hook_cost,offer=tier_b\nr2\n150 frames in 7.1 s on NVIDIA: 580.82.07 580.82.7.0 (150 drawn: step 25.8 ms, draw 14.2 ms, out 4.1 ms)\nthe video is opening=hook_speed,offer=tier_b\nr3\n150 frames in 2.8 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 49.7 ms, draw 17.0 ms, out 5.4 ms)\nthe video is opening=hook_cost,offer=tier_a\nr4\n150 frames in 2.5 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 50.5 ms, draw 16.9 ms, out 2.3 ms)\nthe video is opening=hook_speed,offer=tier_a\nr5\n150 frames in 2.7 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 49.4 ms, draw 17.0 ms, out 1.5 ms)\nthe video is opening=hook_cost,offer=tier_c\nr6\n150 frames in 5.0 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 55.3 ms, draw 18.2 ms, out 0.6 ms)\nthe video is opening=hook_vram,offer=tier_c\nr7\n150 frames in 7.2 s on NVIDIA: 580.82.07 580.82.7.0 (150 drawn: step 27.6 ms, draw 14.0 ms, out 2.5 ms)\nthe video is opening=hook_vram,offer=tier_a\nr8\n150 frames in 6.6 s on NVIDIA: 580.82.07 580.82.7.0 (150 drawn: step 24.7 ms, draw 13.6 ms, out 2.3 ms)\nthe video is opening=hook_local,offer=tier_a\nr9\n150 frames in 2.8 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 50.0 ms, draw 17.0 ms, out 1.6 ms)\nthe video is opening=hook_vram,offer=tier_b\nr10\n150 frames in 2.4 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 48.7 ms, draw 16.7 ms, out 1.4 ms)\nthe video is opening=hook_local,offer=tier_c\nr11\n150 frames in 2.1 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 45.1 ms, draw 14.7 ms, out 0.5 ms)\nthe video is opening=hook_local,offer=tier_b\nr12\n",
+        "stderr": "waiting for a turn\nwaiting for a turn\nwaiting for a turn\nwaiting for a turn\nwaiting for a turn\nwaiting for a turn\nwaiting for a turn\nwaiting for a turn\n",
+        "peak_vram_mib": 981,
+        "peak_vram_gb": 0.958,
+        "mean_gpu_util_pct": 8.4,
+        "peak_gpu_util_pct": 20,
+        "drawn_frames_sum": 840,
+        "drawn_per_video": [
+          30,
+          150,
+          150,
+          30,
+          30,
+          30,
+          30,
+          150,
+          150,
+          30,
+          30,
+          30
+        ],
+        "outputs_count": 12,
+        "total_frames": 1800,
+        "fps_effective": 78.53
+      },
+      "naive_overlay_12ad_warm_price_edit": {
+        "cmd": "raea render \"/content/raea_bench/ws_12ad_naive/naive.tsx\" \"/content/raea_bench/ws_12ad_naive/ad_warm.mp4\" --all",
+        "rc": 0,
+        "sec": 15.165,
+        "stdout": "150 frames in 2.7 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 52.0 ms, draw 19.9 ms, out 6.2 ms)\nthe video is opening=hook_speed,offer=tier_c\nr13\n150 frames in 2.9 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 57.4 ms, draw 20.1 ms, out 4.2 ms)\nthe video is opening=hook_speed,offer=tier_a\nr14\n150 frames in 2.9 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 57.2 ms, draw 18.8 ms, out 3.5 ms)\nthe video is opening=hook_cost,offer=tier_a\nr15\n150 frames in 2.7 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 54.9 ms, draw 19.0 ms, out 0.7 ms)\nthe video is opening=hook_cost,offer=tier_b\nr16\n150 frames in 2.6 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 51.0 ms, draw 17.2 ms, out 1.3 ms)\nthe video is opening=hook_speed,offer=tier_b\nr17\n150 frames in 2.7 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 52.8 ms, draw 17.3 ms, out 1.3 ms)\nthe video is opening=hook_cost,offer=tier_c\nr18\n150 frames in 2.6 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 51.8 ms, draw 20.4 ms, out 2.9 ms)\nthe video is opening=hook_vram,offer=tier_a\nr19\n150 frames in 2.7 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 49.6 ms, draw 19.2 ms, out 3.4 ms)\nthe video is opening=hook_vram,offer=tier_b\nr20\n150 frames in 2.7 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 54.1 ms, draw 17.0 ms, out 2.7 ms)\nthe video is opening=hook_vram,offer=tier_c\nr21\n150 frames in 2.6 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 57.7 ms, draw 16.4 ms, out 2.1 ms)\nthe video is opening=hook_local,offer=tier_a\nr22\n150 frames in 2.7 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 54.6 ms, draw 17.5 ms, out 2.8 ms)\nthe video is opening=hook_local,offer=tier_b\nr23\n150 frames in 2.5 s on NVIDIA: 580.82.07 580.82.7.0 (30 drawn: step 49.4 ms, draw 17.6 ms, out 0.9 ms)\nthe video is opening=hook_local,offer=tier_c\nr24\n",
+        "stderr": "waiting for a turn\nwaiting for a turn\nwaiting for a turn\nwaiting for a turn\nwaiting for a turn\nwaiting for a turn\nwaiting for a turn\n",
+        "peak_vram_mib": 981,
+        "peak_vram_gb": 0.958,
+        "mean_gpu_util_pct": 6.3,
+        "peak_gpu_util_pct": 20,
+        "drawn_frames_sum": 360,
+        "drawn_per_video": [
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "outputs_count": 12,
+        "total_frames": 1800,
+        "fps_effective": 118.69
+      }
+    }
+  },
+  "license_audit": {
+    "header": "# Functional Source License, Version 1.1, ALv2 Future License",
+    "is_fsl_1_1_alv2": true,
+    "competing_use_clause": true,
+    "two_year_apache_conversion": true,
+    "repo_commit": "b93fc4a"
+  },
+  "traps": [
+    {
+      "id": "cloud_nvidia_docker_missing_vulkan_icd",
+      "detail": "Out-of-the-box on Ubuntu 24.04 cloud NVIDIA L4 Docker (Colab/RunPod/Lambda with compute,utility capabilities), /etc/vulkan/icd.d is empty and libGLX_nvidia.so.0 is missing -> raea crashes in 0.43s with VK_ERROR_INCOMPATIBLE_DRIVER ('no graphics chip WebGPU can use')."
+    },
+    {
+      "id": "silent_all_without_raea_db",
+      "detail": "Running `raea render campaign.tsx out.mp4 --all` with `brief.md` but without initializing `raea.db` (e.g. `raea brief` / `raea note`) silently ignores all brief.md factors, outputs only 1 video instead of 12, and discards the `.pieces/` cache after exit."
+    }
+  ],
+  "cost_ledger": {
+    "gpu_hourly_usd": 0.34,
+    "banner_180f_warm_usd": 0.000396,
+    "flight_raster_96f_usd": 0.000466,
+    "flight_raytraced_96f_usd": 0.000954,
+    "campaign_12ad_clean_cold_usd": 0.00056,
+    "campaign_12ad_clean_warm_usd": 0.000548,
+    "campaign_12ad_naive_cold_usd": 0.000609,
+    "campaign_12ad_naive_warm_usd": 0.000626,
+    "campaign_1000_ads_clean_cold_usd": 0.0467,
+    "campaign_1000_ads_clean_warm_usd": 0.0457,
+    "single_4k_150f_usd": 0.001118,
+    "campaign_12ad_workspace_clean_cold_usd": 0.001331,
+    "campaign_12ad_workspace_clean_warm_usd": 0.000781,
+    "campaign_12ad_workspace_naive_cold_usd": 0.002165,
+    "campaign_12ad_workspace_naive_warm_usd": 0.001432,
+    "campaign_1000_ads_workspace_clean_cold_usd": 0.1109,
+    "campaign_1000_ads_workspace_clean_warm_usd": 0.0651
+  }
+}
